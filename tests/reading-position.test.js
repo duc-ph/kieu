@@ -1,6 +1,6 @@
 // Reading position and light/dark, at phone and desktop sizes.
 const {chromium}=require('playwright'),fs=require('fs'),D=require('path').join(__dirname,'..');(async()=>{const b=await chromium.launch();
-await Promise.all([[1200,800],[390,800],[360,740]].map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},colorScheme:'dark'}),p=await c.newPage();
+await Promise.all([[1200,800],[390,800],[360,740],[320,568]].map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},colorScheme:'dark'}),p=await c.newPage();
 const ok=(n,v)=>{console.log(w,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};p.on('pageerror',e=>ok('error '+e.message,0));
 await p.route('http://k/**',r=>{const j=r.request().url().endsWith('json');r.fulfill({contentType:j?'application/json':'text/html',body:fs.readFileSync(D+(j?'/kieu.json':'/index.html'))})});
 const load=async()=>{await p.goto('about:blank');await p.goto('http://k/');await p.waitForSelector('#c1');await p.waitForTimeout(300)},at=()=>p.evaluate(()=>+localStorage.getItem('kieu.at'));

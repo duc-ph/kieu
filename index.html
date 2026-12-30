@@ -13,7 +13,7 @@
 :root[data-look=dark]{color-scheme:dark;--bg:#1d1c17;--ink:#e9e3d5;--soft:#a9a291;--panel:#282620;--tint:#2a2721;--line:#413d33;--red:#d98b7b;--hero:#191813;--wash:#8b8a7d;--moon:#e9e0c8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--serif);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--serif)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 12px;border-radius:4px}
 button:hover{color:var(--red)}button:disabled{opacity:.35}
@@ -64,6 +64,7 @@ dialog::backdrop{background:#1a1a1699}
 .in summary{padding:11px 0;font-weight:600;cursor:pointer}
 .hint{color:var(--soft);font:15px/1.6 var(--sans)}
 @media(max-width:400px){nav button{padding:0 9px}}
+@media(max-width:350px){nav button{padding:0 5px}#look{width:36px}}
 @media(max-width:480px){#back:not([hidden])+#where{display:none}header svg{margin-top:2px}nav div{padding-inline:6px}:root{--base:clamp(15px,4.15vw,17px)}main{padding-inline:18px}.c{letter-spacing:-.01em}:is([data-size="23"],[data-size="27"]) .c i{display:none}}
 @media(min-width:960px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,var(--col)) 420px;justify-content:center}#panel{position:sticky;top:72px;margin-top:40px;inset-block-end:auto;align-self:start;max-height:calc(100vh - 96px);border:0;box-shadow:none;border-radius:3px}}
 /* wide enough for the notes to sit beside the centred poem, so nothing moves when they open */
