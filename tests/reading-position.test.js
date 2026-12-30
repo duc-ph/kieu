@@ -1,6 +1,6 @@
 // Reading position and light/dark, at phone and desktop sizes.
 const {chromium}=require('playwright'),fs=require('fs'),D=require('path').join(__dirname,'..');(async()=>{const b=await chromium.launch();
-await Promise.all([[1200,800],[390,800]].map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},colorScheme:'dark'}),p=await c.newPage();
+await Promise.all([[1200,800],[390,800],[360,740]].map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},colorScheme:'dark'}),p=await c.newPage();
 const ok=(n,v)=>{console.log(w,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};p.on('pageerror',e=>ok('error '+e.message,0));
 await p.route('http://k/**',r=>{const j=r.request().url().endsWith('json');r.fulfill({contentType:j?'application/json':'text/html',body:fs.readFileSync(D+(j?'/kieu.json':'/index.html'))})});
 const load=async()=>{await p.goto('about:blank');await p.goto('http://k/');await p.waitForSelector('#c1');await p.waitForTimeout(300)},at=()=>p.evaluate(()=>+localStorage.getItem('kieu.at'));
@@ -9,10 +9,10 @@ const shown=n=>p.evaluate(n=>{const t=document.querySelector('#c'+n).getBounding
 const bg=()=>p.evaluate(()=>getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number).slice(0,3)),light=async()=>(await bg()).every(x=>x>200||x>0&&x<=1&&x>.8);
 await load();ok('light on a dark device',await light());
 ok('moon icon shown',await p.isVisible('.moon')&&await p.isHidden('.sun'));
-ok('first visit: nothing to resume',await p.isHidden('#resume')&&await p.isHidden('#back'));
+ok('first visit: nothing to resume',await p.isHidden('#back'));ok('switch sits at the right end',await p.evaluate(()=>{const n=document.querySelector('nav div').getBoundingClientRect(),l=document.querySelector('#look').getBoundingClientRect();return n.right-l.right<8}));
 await to(1033);ok('saved',await at()==1033);
-await load();ok('resume offered',(await p.textContent('#resume')).includes('1033'));await to(15);ok('small scroll keeps place',await at()==1033);
-await load();await p.click('#resume');await p.waitForTimeout(300);ok('resume returns',await shown(1033)&&await p.isHidden('#back'));
+await load();ok('resume offered',(await p.textContent('#back')).includes('Đọc tiếp câu 1033'));ok('menu fits on one line',await p.evaluate(()=>document.querySelector('nav').offsetHeight<56&&document.documentElement.scrollWidth<=innerWidth));await to(15);ok('small scroll keeps place',await at()==1033);
+await load();await p.click('#back');await p.waitForTimeout(300);ok('resume returns',await shown(1033)&&await p.isHidden('#back'));
 await p.click('#bFind');await p.fill('#q','3241');await p.click('#res [data-j]');await p.waitForTimeout(300);ok('lookup offers way back',await p.isVisible('#back')&&await at()==1033);
 await p.click('#back');await p.waitForTimeout(300);ok('back returns',await shown(1033)&&await at()==1033);
 await to(1101);ok('reading on moves the place',await at()==1101);

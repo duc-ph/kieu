@@ -22,21 +22,19 @@ header svg{display:block;width:min(100%,720px);height:auto;margin:-14px auto 10p
 .title{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 h1{font:700 clamp(44px,6.5vw,60px)/1.2 Charm,Literata,serif;margin:0}
 .title p{margin:10px 0 0;color:var(--soft);font:15px/1.6 var(--sans);text-wrap:balance}
-.title button{margin-top:12px;border:1px solid currentColor;font:14px/1.4 var(--sans);padding:8px 16px;color:var(--red)}
-.title button:not([hidden]){margin-bottom:16px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);font-family:var(--sans)}
 nav div{max-width:calc(var(--col) + 24px);margin:auto;padding:2px 0;display:flex;align-items:center}
 nav button{font-size:14px;color:var(--soft);position:relative}nav button:hover{color:var(--red)}
 #bFind::before,#bSet::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:var(--line)}
-#back{color:var(--red);margin-left:auto}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-look=dark]) .sun,[data-look=dark] .moon{display:none}
-#where{margin-left:auto;color:var(--soft);font-size:13px;white-space:nowrap;text-align:right;padding:0 12px 0 24px;font-variant-numeric:tabular-nums}
+nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSet{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-look=dark]) .sun,[data-look=dark] .moon{display:none}
+#where{color:var(--soft);font-size:13px;white-space:nowrap;text-align:right;padding:0 12px 0 24px;font-variant-numeric:tabular-nums}
 main{margin:auto;padding:0 20px 45vh;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 #poem{max-width:var(--col);width:100%;margin:auto}
 #poem h2{font:600 clamp(24px,4vw,30px)/1.3 var(--serif);margin:72px 0 0}
 #poem h2+p{margin:4px 0 0;color:var(--soft);font:15px/1.6 var(--sans)}
 #poem h3{margin:44px 0 8px;font-size:16px;line-height:1.4}
 #poem h3 button{font-weight:600;text-align:left;padding:8px 14px;margin-left:-14px}
-#poem h3 button::after{content:"tóm tắt";font:13px var(--sans);color:var(--soft);margin-left:12px;border-bottom:1px solid var(--line)}
+#poem h3 button::after{content:"tóm tắt";display:inline-block;white-space:nowrap;font:13px var(--sans);color:var(--soft);margin-left:12px;border-bottom:1px solid var(--line)}
 #poem h3 button:hover::after{color:var(--red)}
 .c{position:relative;font-size:var(--fs);line-height:1.8;padding:4px 48px 4px 14px;margin-left:-14px;cursor:pointer}
 .c span{display:block}.c span+span{padding-left:2em;text-indent:-2em}.c span:first-child{padding-left:1.6em}
@@ -64,14 +62,14 @@ dialog::backdrop{background:#1a1a1699}
 .r small{display:block;color:var(--soft);font:13px/1.6 var(--sans)}
 .set{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;font-family:var(--sans);font-size:15px}.set button{border:1px solid var(--line)}.set [aria-pressed=true]{border-color:var(--red);color:var(--red)}
 .hint{color:var(--soft);font:15px/1.6 var(--sans)}
-#back:not([hidden])+#where{margin-left:0}
+@media(max-width:400px){nav button{padding:0 9px}}
 @media(max-width:480px){#back:not([hidden])+#where{display:none}.verse{font-size:min(17.5px,4.4vw);letter-spacing:-.01em}header svg{margin-top:2px}nav div{padding-inline:6px}:root{--fs:clamp(15.5px,4.4vw,18px)}main{padding-inline:18px}.c{padding-right:4px;letter-spacing:-.01em}.c span:first-child{padding-left:1.1em}.c i{top:4px;bottom:auto}.c.kept::before{right:40px}}
 @media(min-width:960px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,var(--col)) 420px;justify-content:center}#panel{position:sticky;top:72px;margin-top:40px;inset-block-end:auto;align-self:start;max-height:calc(100vh - 96px);border:0;box-shadow:none;border-radius:3px}}
 /* wide enough for the notes to sit beside the centred poem, so nothing moves when they open */
 @media(min-width:1440px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,1fr) var(--col) minmax(0,1fr)}#poem{grid-column:2}main:not(:has(#panel:not([hidden]))) #poem{grid-column:1}#panel{grid-column:3;width:min(100%,420px)}}
 </style></head><body>
 <header>
-<div class="title"><h1 lang="vi">Truyện Kiều</h1><p>Nguyễn Du</p><button id="resume" hidden></button></div>
+<div class="title"><h1 lang="vi">Truyện Kiều</h1><p>Nguyễn Du</p></div>
 <svg viewBox="0 0 800 200" aria-hidden="true"><defs>
 <filter id="br" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".016 .04" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".5"/></filter>
 <filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .07" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.35"/><feComposite in="SourceGraphic" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".016 .04" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="t" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -165,7 +163,7 @@ function search(){
 }
 // The saved place is only replaced once the reader is clearly reading somewhere else,
 // so opening the page or looking something up never loses it.
-function hold(n){back=n;held=true;away=0;$('back').textContent=`Về câu ${n}`;$('back').hidden=false}
+function hold(n){back=n;held=true;away=0;$('back').textContent=`Đọc tiếp câu ${n}`;$('back').hidden=false}
 function release(){held=false;$('back').hidden=true}
 function goBack(){const n=back;release();if(sel)shut();$('c'+n)?.scrollIntoView();store('at',n)}
 let cur=1;const current=()=>cur;
@@ -204,8 +202,8 @@ async function start(state){
   }catch{$('load').textContent='Chưa tải được truyện. Hãy kiểm tra kết nối rồi tải lại trang.';return}
   for(const s of secs){order.push('s'+s.s);for(const c of s.c){c.sec=s;c.low=(c.a+' '+c.b).toLowerCase();c.pl=plain(c.low);byLine[c.n]=c;order.push('c'+c.n)}}
   render();
-  const at=store('at');if(at>1&&byLine[at]){hold(at);$('resume').textContent=`Đọc tiếp từ câu ${at}`;$('resume').hidden=false}
-  $('resume').onclick=$('back').onclick=goBack;
+  const at=store('at');if(at>1&&byLine[at])hold(at);
+  $('back').onclick=goBack;
   if(state?.at){$('c'+state.at)?.scrollIntoView();if(state.sel&&$(state.sel))show(state.sel,true)}
   else fromHash();
   addEventListener('hashchange',fromHash);
