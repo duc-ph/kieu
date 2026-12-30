@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Truyện Kiều</title>
+<link rel="icon" href="icon.png" sizes="48x48">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Trang đọc trọn vẹn Truyện Kiều (Đoạn trường tân thanh) của Nguyễn Du, đủ 3.254 câu. Chạm vào một cặp câu để xem diễn xuôi và chú thích từ cổ, điển tích; có tóm tắt từng đoạn. Có mục lục theo cảnh, tìm kiếm, nền sáng hoặc tối và nhớ chỗ đang đọc. Giao diện giấy ngà, tranh thủy mặc. Toàn bộ bằng tiếng Việt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
@@ -39,7 +42,7 @@ main{margin:auto;padding:0 20px 58vh;display:grid;grid-template-columns:minmax(0
 .c i{position:absolute;right:10px;top:4px;font:12.5px/2 var(--sans);color:var(--soft)}
 #panel{position:fixed;inset:auto 0 0;z-index:6;max-height:38vh;max-height:38svh;transition:max-height .2s;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 30px #0000001f;padding:0 24px}
 /* fade and arrow, shown only while there is more to scroll to */
-#panel::after{content:"↓";display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;position:sticky;bottom:0;height:calc(100px + env(safe-area-inset-bottom,0px));margin:-72px -24px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));font:16px/1.2 var(--sans);color:var(--red);background:linear-gradient(transparent,var(--panel) 76%);pointer-events:none;opacity:0;transition:opacity .15s}
+#panel::after{content:"↓";display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;position:sticky;bottom:0;height:calc(64px + env(safe-area-inset-bottom,0px));margin:-36px -24px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));font:16px/1.2 var(--sans);color:var(--red);background:linear-gradient(transparent,var(--panel) 76%);pointer-events:none;opacity:0;transition:opacity .15s}
 #panel.more::after{opacity:1}
 #panel.tall{max-height:50vh;max-height:50svh}
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}

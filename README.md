@@ -20,6 +20,7 @@ Then open <http://localhost:8000>.
 
 - `index.html`: the whole interface.
 - `kieu.json`: the verse and explanations, one passage per line.
+- `icon.svg`, `icon.png`, `apple-touch-icon.png`: the browser tab and home screen icons.
 - `tests/check_data.py`: checks the data.
 - `tests/page.test.js`, `tests/reading-position.test.js`: check the page at phone and desktop sizes (need Playwright).
 
