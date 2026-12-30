@@ -12,7 +12,9 @@
 :root{--bg:#f7f3ea;--ink:#292a25;--soft:#6a665a;--panel:#efe8da;--tint:#f1e9da;--line:#d6cbb7;--red:#8c493d;--hero:#f1ebde;--wash:#4a4c45;--moon:#fffdf6}
 :root[data-look=dark]{color-scheme:dark;--bg:#1d1c17;--ink:#e9e3d5;--soft:#a9a291;--panel:#282620;--tint:#2a2721;--line:#413d33;--red:#d98b7b;--hero:#191813;--wash:#8b8a7d;--moon:#e9e0c8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+/* no double-tap zoom: quick taps on couplets would zoom the page slightly; pinching still works */
+html{scroll-padding-top:72px;touch-action:manipulation}
+.c,button{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--serif)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 12px;border-radius:4px}
