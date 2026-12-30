@@ -7,6 +7,7 @@ await Promise.all([['m',390,800,'light'],['w',1200,850,'dark']].map(async([k,w,h
  await p.goto('http://localhost:8123/');await p.waitForSelector('#c1');const ok=(n,v)=>{console.log(k,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
  ok('nothing open on load',await p.isHidden('#panel'));
  ok('1627 couplets',await p.locator('.c').count()==1627);
+ ok('verse and headings centred',await p.evaluate(()=>{const q=document.querySelector('#poem').getBoundingClientRect(),m=q.left+q.width/2,g=document.createRange();return[...document.querySelectorAll('#poem h2,#poem h3 button,.c span')].every(e=>{g.selectNodeContents(e);return[...g.getClientRects()].every(x=>Math.abs(x.left+x.width/2-m)<3)})}));
  await p.click('#c1');ok('tap opens',await p.isVisible('#panel'));await p.click('#c1');ok('tap again closes',await p.isHidden('#panel'));
  await p.click('#bFind');await p.fill('#q','lau ngung bich');await p.locator('[data-j]').first().click();ok('search jumps, panel closed',await p.isHidden('#panel')&&!(await p.isVisible('#find')));
  ok('jump landed',await p.evaluate(()=>{const t=document.querySelector('#c1033').getBoundingClientRect().top;return t>50&&t<300}));
