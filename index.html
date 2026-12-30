@@ -18,7 +18,7 @@ html{scroll-padding-top:72px;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--serif)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 12px;border-radius:4px}
-button:hover{color:var(--red)}button:disabled{opacity:.35}
+@media(hover:hover){button:hover{color:var(--red)}}button:disabled{opacity:.35}
 a{color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
@@ -29,17 +29,18 @@ h1{font:700 clamp(44px,6.5vw,60px)/1.2 Charm,Literata,serif;margin:0}
 .title p{margin:10px 0 0;color:var(--soft);font:15px/1.6 var(--sans);text-wrap:balance}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);font-family:var(--sans)}
 nav div{max-width:calc(var(--col) + 24px);margin:auto;padding:2px 0;display:flex;align-items:center}
-nav button{font-size:14px;color:var(--soft);position:relative}nav button:hover{color:var(--red)}
+nav button{font-size:14px;color:var(--soft);position:relative}@media(hover:hover){nav button:hover{color:var(--red)}}
 #bFind::before,#bSet::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:var(--line)}
 nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSet{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-look=dark]) .sun,[data-look=dark] .moon{display:none}
 #where{color:var(--soft);font-size:13px;white-space:nowrap;text-align:right;padding:0 12px 0 24px;font-variant-numeric:tabular-nums}
 main{margin:auto;padding:0 20px 58vh;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 #poem{max-width:var(--col);width:100%;margin:auto}
-.c{position:relative;font-size:var(--fs);line-height:1.8;padding:4px 14px;margin-inline:-14px;cursor:pointer}
+.c{position:relative;font-size:var(--fs);line-height:1.8;padding:4px 14px;margin-inline:-14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c{text-align:center}
 #poem{padding-top:44px}
 .c span{display:block;text-wrap:balance}
-.c:hover{background:var(--tint)}.c.on{background:var(--tint)}
+@media(hover:hover){.c:hover{background:var(--tint)}}
+.c.on{background:var(--tint)}
 .c.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red)}
 .c i{position:absolute;right:10px;top:4px;font:12.5px/2 var(--sans);color:var(--soft)}
 #panel{position:fixed;inset:auto 0 0;z-index:6;max-height:38vh;max-height:38svh;transition:max-height .2s;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 30px #0000001f;padding:0 24px}
