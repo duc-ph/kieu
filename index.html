@@ -42,8 +42,8 @@ main{margin:auto;padding:0 20px 45vh;display:grid;grid-template-columns:minmax(0
 .c.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red)}
 .c i{position:absolute;right:10px;top:4px;font:12.5px/2 var(--sans);color:var(--soft)}
 #panel{position:fixed;inset:auto 0 0;z-index:6;max-height:38vh;max-height:38svh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 30px #0000001f;padding:0 24px}
-/* fade and arrow, shown only while there is more to scroll to */
-#panel::after{content:"↓";display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;position:sticky;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));margin:-60px -24px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));font:16px/1.2 var(--sans);color:var(--red);background:linear-gradient(transparent,var(--panel) 72%);pointer-events:none;opacity:0;transition:opacity .15s}
+/* fade, shown only while there is more to scroll to */
+#panel::after{content:"";display:block;position:sticky;bottom:0;height:calc(100px + env(safe-area-inset-bottom,0px));margin:-72px -24px 0;background:linear-gradient(transparent,var(--panel) 88%);pointer-events:none;opacity:0;transition:opacity .15s}
 #panel.more::after{opacity:1}
 @media(max-width:959px){.verse{margin:4px 0 12px}#panel .verse+p{padding-top:12px}dl{margin-top:14px;padding-top:12px}dl div{padding-bottom:9px}}
 .bar{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;margin:0 -12px;padding-top:6px;z-index:1;font:14px var(--sans)}
