@@ -42,7 +42,9 @@ main{margin:auto;padding:0 20px 45vh;display:grid;grid-template-columns:minmax(0
 .c.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red)}
 .c i{position:absolute;right:10px;bottom:6px;font:12.5px/2 var(--sans);color:var(--soft)}
 .c.kept::before{content:"";position:absolute;right:12px;top:10px;width:9px;height:14px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
-#panel{position:fixed;inset:auto 0 0;z-index:6;max-height:56vh;overflow:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 30px #0000001f;padding:0 24px calc(28px + env(safe-area-inset-bottom,0px))}
+#panel{position:fixed;inset:auto 0 0;z-index:6;max-height:38vh;max-height:38svh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 30px #0000001f;padding:0 24px}
+#panel::after{content:"";display:block;position:sticky;bottom:0;height:calc(28px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--panel));pointer-events:none}
+@media(max-width:959px){.verse{margin:4px 0 12px}#panel .verse+p{padding-top:12px}dl{margin-top:14px;padding-top:12px}dl div{padding-bottom:9px}}
 .bar{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;margin:0 -12px;padding-top:6px;z-index:1;font:14px var(--sans)}
 .bar b{flex:1;padding-left:12px;font-weight:500;color:var(--soft)}.bar button{padding:0 10px}
 .verse{font-size:17.5px;line-height:1.7;margin:12px 0 20px}.verse span{display:block}.verse span+span{padding-left:0}
@@ -88,8 +90,7 @@ dialog::backdrop{background:#1a1a1699}
 
 <dialog id="toc" aria-label="Mục lục"><div class="top"><strong>Mục lục</strong><button data-x>Đóng</button></div><div class="in" id="tocIn"></div></dialog>
 <dialog id="find" aria-label="Tìm"><div class="top"><input id="q" type="search" placeholder="Một từ, hoặc số câu" aria-label="Tìm trong truyện"><button data-x>Đóng</button></div><div class="in" id="res"></div></dialog>
-<dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x>Đóng</button></div><div class="in"><div class="set" id="sSize"></div>
-<p class="hint">Văn bản lấy từ bản quốc ngữ trên <a href="https://vi.wikisource.org/wiki/Truy%E1%BB%87n_Ki%E1%BB%81u">Wikisource tiếng Việt</a><span id="fixes">, đã sửa 47 lỗi gõ</span>. Các bản in khác có thể khác vài chữ. Phần giải nghĩa do Claude viết, không trích từ sách chú giải nào, nên hãy đối chiếu bản khảo cứu trước khi trích dẫn.</p></div></dialog>
+<dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x>Đóng</button></div><div class="in"><div class="set" id="sSize"></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
