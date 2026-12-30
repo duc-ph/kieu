@@ -7,15 +7,19 @@ const load=async()=>{await p.goto('about:blank');await p.goto('http://k/');await
 const to=async n=>{await p.evaluate(n=>document.querySelector('#c'+n).scrollIntoView(),n);await p.waitForTimeout(300)};
 const shown=n=>p.evaluate(n=>{const t=document.querySelector('#c'+n).getBoundingClientRect().top;return t>40&&t<200},n);
 const bg=()=>p.evaluate(()=>getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number).slice(0,3)),light=async()=>(await bg()).every(x=>x>200||x>0&&x<=1&&x>.8);
+// A plain mouse click: Playwright's own click() can scroll the page first.
+const tap=async s=>{const r=await p.locator(s).boundingBox();await p.mouse.click(r.x+r.width/2,r.y+r.height/2)};
 await load();ok('light on a dark device',await light());
 ok('moon icon shown',await p.isVisible('.moon')&&await p.isHidden('.sun'));
 ok('first visit: nothing to resume',await p.isHidden('#back'));ok('switch sits at the right end',await p.evaluate(()=>{const n=document.querySelector('nav div').getBoundingClientRect(),l=document.querySelector('#look').getBoundingClientRect();return n.right-l.right<8}));
 await to(1033);ok('saved',await at()==1033);
 await load();ok('resume offered',(await p.textContent('#back')).includes('Đọc tiếp câu 1033'));ok('menu fits on one line',await p.evaluate(()=>document.querySelector('nav').offsetHeight<56&&document.documentElement.scrollWidth<=innerWidth));await to(15);ok('small scroll keeps place',await at()==1033);
 await load();await p.click('#back');await p.waitForTimeout(300);ok('resume returns',await shown(1033)&&await p.isHidden('#back'));
-await p.click('#bFind');await p.fill('#q','3241');await p.click('#res [data-j]');await p.waitForTimeout(300);ok('lookup offers way back',await p.isVisible('#back')&&await at()==1033);
+await tap('#bFind');await p.fill('#q','3241');await p.click('#res [data-j]');await p.waitForTimeout(300);ok('lookup offers way back',await p.isVisible('#back')&&await at()==1033);
 await p.click('#back');await p.waitForTimeout(300);ok('back returns',await shown(1033)&&await at()==1033);
 await to(1101);ok('reading on moves the place',await at()==1101);
 await p.click('#look');ok('switch to dark, sun shown',!(await light())&&await p.isVisible('.sun')&&await p.isHidden('.moon'));await load();ok('dark remembered',!(await light()));await p.click('#look');ok('back to light',await light());
 await p.evaluate(()=>{const o=Date.now;Date.now=()=>o()+(window.J||0)});await to(2001);await p.evaluate(()=>window.J=31000);await to(2003);ok('settling elsewhere becomes the place',await at()==2003);
+await to(1033);await p.evaluate(()=>{localStorage.setItem('kieu.at','1033')});await load();
+await p.evaluate(()=>{document.querySelector('#back').click();document.querySelector('#bFind').click();const q=document.querySelector('#q');q.value='3241';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#res [data-j]').click()});await p.waitForTimeout(300);ok('quick lookup keeps the place',await p.isVisible('#back')&&await at()==1033);
 ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}));await b.close()})()
