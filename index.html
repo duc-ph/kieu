@@ -177,7 +177,7 @@ function track(){
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-c],[data-go],[data-shut],[data-j],[data-x]');if(!t)return;const d=t.dataset;
-  if('c'in d){if(String(getSelection()))return;sel=='c'+d.c?shut():show('c'+d.c)}
+  if('c'in d){if(String(getSelection()))return;sel?shut():show('c'+d.c)} // with an explanation open, a tap on any verse only closes it
   else if(d.go)show(d.go);
   else if('shut'in d)shut();else if(d.j)jump(d.j);else if('x'in d)t.closest('dialog').close();
 });
