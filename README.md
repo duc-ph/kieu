@@ -1,6 +1,6 @@
 # Truyen Kieu reader
 
-**Read it at <https://duc-ph.github.io/truyen-kieu/>**
+**Read it at <https://duc-ph.github.io/kieu/>**
 
 A web page for reading all 3,254 lines of *Truyện Kiều* (*The Tale of Kiều*, also *Đoạn trường tân thanh*) by Nguyễn Du. By default it shows only the verse, with chapter and passage titles. Tap a couplet to see a paraphrase in modern Vietnamese and notes on hard words and allusions; tap a passage title for a summary.
 
