@@ -105,7 +105,13 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('kieu.'+k));localStorage.setItem('kieu.'+k,JSON.stringify(v))}catch{return null}};
 let secs=[],byLine={},order=[],sel=null,size=store('size')||0,look=store('look')=='dark'?'dark':'light',back=0,held=false,away=0;
 const wide=matchMedia('(min-width:960px)');
-const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+// Search ignores case, punctuation and any marks left out of the query. A mark that is typed must match:
+// "a" finds a, à, ă, ầ...; "â" finds â with any tone; "ầ" finds only ầ.
+const TONES=['','\u0300','\u0301','\u0309','\u0303','\u0323'],toned=s=>[...s].map(c=>TONES.map(t=>(c+t).normalize('NFC')).join('')).join('');
+const LETTER={d:'dđ'};for(const g of ['aăâ','eê','i','oôơ','uư','y']){LETTER[g[0]]=toned(g);for(const c of g.slice(1))LETTER[c]=toned(c)}
+const OLD={oà:'òa',oá:'óa',oả:'ỏa',oã:'õa',oạ:'ọa',oè:'òe',oé:'óe',oẻ:'ỏe',oẽ:'õe',oẹ:'ọe',uỳ:'ùy',uý:'úy',uỷ:'ủy',uỹ:'ũy',uỵ:'ụy'};
+const fold=s=>s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/(?<!q)(o[àáảãạèéẻẽẹ]|u[ỳýỷỹỵ])(?!\p{L})/gu,x=>OLD[x]);
+const finder=q=>new RegExp([...q].map(c=>LETTER[c]?`[${LETTER[c]}]`:c).join(''));
 const root=document.documentElement;
 
 function applySize(){root.dataset.size=size;root.style.setProperty('--scale',{17:.9,23:1.2,27:1.4}[size]||1)}
@@ -162,8 +168,11 @@ function search(){
   const q=$('q').value.trim().normalize('NFC');
   if(!q){$('res').innerHTML='<p class="hint">Gõ có dấu hoặc không dấu (“tram nam”), tìm theo ý trong phần giải nghĩa, hoặc gõ số câu để tới thẳng câu đó.</p>';return}
   if(/^\d+$/.test(q)){const n=+q;$('res').innerHTML=n>=1&&n<=3254?row(byLine[+coupletOf(n).slice(1)]):'<p>Truyện có từ câu 1 đến câu 3.254.</p>';return}
-  const exact=plain(q)!=q.toLowerCase(),k=exact?q.toLowerCase():plain(q),V=[],M=[];
-  for(const n in byLine){const c=byLine[n];if((exact?c.low:c.pl).includes(k))V.push(c);else if(c.v.toLowerCase().includes(q.toLowerCase()))M.push(c)}
+  const k=fold(q),re=finder(k),V=[],M=[];if(!k){$('res').innerHTML='';return}
+  for(const n in byLine){const c=byLine[n];if(re.test(c.t))V.push(c);else if(re.test(c.vt))M.push(c)}
+  // whole words spelled exactly as typed come first, then whole words with other marks, then the rest
+  const word=new RegExp('(?<!\\p{L})'+re.source+'(?!\\p{L})','u'),rank=t=>` ${t} `.includes(` ${k} `)?0:word.test(t)?1:2;
+  for(const [l,f] of [[V,'t'],[M,'vt']]){for(const c of l)c.r=rank(c[f]);l.sort((a,b)=>a.r-b.r||a.n-b.n)}
   const cut=(a,f)=>a.slice(0,60).map(f).join('')+(a.length>60?`<p class="hint">${a.length-60} kết quả nữa. Gõ thêm từ để thu hẹp.</p>`:'');
   $('res').innerHTML=(V.length?`<p><b>Trong truyện: ${V.length}</b></p>`+cut(V,c=>row(c)):'')+(M.length?`<p><b>Trong phần giải nghĩa: ${M.length}</b></p>`+cut(M,c=>row(c,c.v)):'')||'<p>Không tìm thấy. Thử ít từ hơn hoặc bỏ dấu.</p>';
 }
@@ -208,7 +217,7 @@ async function start(state){
   try{
     const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();
   }catch{$('load').textContent='Chưa tải được truyện. Hãy kiểm tra kết nối rồi tải lại trang.';return}
-  for(const s of secs){for(const c of s.c){c.sec=s;c.low=(c.a+' '+c.b).toLowerCase();c.pl=plain(c.low);byLine[c.n]=c;order.push('c'+c.n)}}
+  for(const s of secs){for(const c of s.c){c.sec=s;c.t=fold(c.a+' '+c.b);c.vt=fold(c.v);byLine[c.n]=c;order.push('c'+c.n)}}
   render();
   const at=store('at');if(at>1&&byLine[at])hold(at);
   $('back').onclick=goBack;
