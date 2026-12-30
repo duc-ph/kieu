@@ -2,7 +2,7 @@
 
 A web page for reading all 3,254 lines of *Truyện Kiều* (*The Tale of Kiều*, also *Đoạn trường tân thanh*) by Nguyễn Du. By default it shows only the verse, with chapter and passage titles. Tap a couplet to see a paraphrase in modern Vietnamese and notes on hard words and allusions; tap a passage title for a summary.
 
-It also has contents by scene, search (with or without accents), saved couplets, text sizes, and picks up where you left off. The interface and the explanations are entirely in Vietnamese.
+It also has contents by scene, search (with or without accents), saved couplets, text sizes and a light/dark switch. The last reading position is kept in each reader's own browser, and nothing is sent anywhere. The interface and the explanations are entirely in Vietnamese.
 
 ## Run it locally
 
@@ -19,7 +19,7 @@ Then open <http://localhost:8000>.
 - `index.html`: the whole interface.
 - `kieu.json`: the verse and explanations, one passage per line.
 - `tests/check_data.py`: checks the data.
-- `tests/page.test.js`: checks the page at phone and desktop sizes (needs Playwright).
+- `tests/page.test.js`, `tests/reading-position.test.js`: check the page at phone and desktop sizes (need Playwright).
 
 Fields in `kieu.json`:
 

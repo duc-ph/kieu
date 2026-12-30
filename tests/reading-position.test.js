@@ -1,0 +1,21 @@
+// Reading position and light/dark, at phone and desktop sizes.
+const {chromium}=require('playwright'),fs=require('fs'),D=require('path').join(__dirname,'..');(async()=>{const b=await chromium.launch();
+await Promise.all([[1200,800],[390,800]].map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},colorScheme:'dark'}),p=await c.newPage();
+const ok=(n,v)=>{console.log(w,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};p.on('pageerror',e=>ok('error '+e.message,0));
+await p.route('http://k/**',r=>{const j=r.request().url().endsWith('json');r.fulfill({contentType:j?'application/json':'text/html',body:fs.readFileSync(D+(j?'/kieu.json':'/index.html'))})});
+const load=async()=>{await p.goto('about:blank');await p.goto('http://k/');await p.waitForSelector('#c1');await p.waitForTimeout(300)},at=()=>p.evaluate(()=>+localStorage.getItem('kieu.at'));
+const to=async n=>{await p.evaluate(n=>document.querySelector('#c'+n).scrollIntoView(),n);await p.waitForTimeout(300)};
+const shown=n=>p.evaluate(n=>{const t=document.querySelector('#c'+n).getBoundingClientRect().top;return t>40&&t<200},n);
+const bg=()=>p.evaluate(()=>getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number).slice(0,3)),light=async()=>(await bg()).every(x=>x>200||x>0&&x<=1&&x>.8);
+await load();ok('light on a dark device',await light());
+ok('moon icon shown',await p.isVisible('.moon')&&await p.isHidden('.sun'));
+ok('first visit: nothing to resume',await p.isHidden('#resume')&&await p.isHidden('#back'));
+await to(1033);ok('saved',await at()==1033);
+await load();ok('resume offered',(await p.textContent('#resume')).includes('1033'));await to(15);ok('small scroll keeps place',await at()==1033);
+await load();await p.click('#resume');await p.waitForTimeout(300);ok('resume returns',await shown(1033)&&await p.isHidden('#back'));
+await p.click('#bFind');await p.fill('#q','3241');await p.click('#res [data-j]');await p.waitForTimeout(300);ok('lookup offers way back',await p.isVisible('#back')&&await at()==1033);
+await p.click('#back');await p.waitForTimeout(300);ok('back returns',await shown(1033)&&await at()==1033);
+await to(1101);ok('reading on moves the place',await at()==1101);
+await p.click('#look');ok('switch to dark, sun shown',!(await light())&&await p.isVisible('.sun')&&await p.isHidden('.moon'));await load();ok('dark remembered',!(await light()));await p.click('#look');ok('back to light',await light());
+await p.evaluate(()=>{const o=Date.now;Date.now=()=>o()+(window.J||0)});await to(2001);await p.evaluate(()=>window.J=31000);await to(2003);ok('settling elsewhere becomes the place',await at()==2003);
+ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}));await b.close()})()
