@@ -4,7 +4,7 @@
 
 A web page for reading all 3,254 lines of *Truyện Kiều* (*The Tale of Kiều*, also *Đoạn trường tân thanh*) by Nguyễn Du. By default it shows only the verse, with chapter and passage titles. Tap a couplet to see a paraphrase in modern Vietnamese and notes on hard words and allusions; tap a passage title for a summary.
 
-It also has contents by scene, search (with or without accents), saved couplets, text sizes and a light/dark switch. The last reading position is kept in each reader's own browser, and nothing is sent anywhere. The interface and the explanations are entirely in Vietnamese.
+It also has contents by scene, search (with or without accents), text sizes and a light/dark switch. The last reading position is kept in each reader's own browser, and nothing is sent anywhere. The interface and the explanations are entirely in Vietnamese.
 
 ## Run it locally
 

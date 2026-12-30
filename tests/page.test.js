@@ -13,8 +13,8 @@ await Promise.all([['m',390,800,'light'],['w',1200,850,'dark']].map(async([k,w,h
  ok('jump landed',await p.evaluate(()=>{const t=document.querySelector('#c1033').getBoundingClientRect().top;return t>50&&t<300}));
  await p.click('#c1033');await p.waitForTimeout(700);
  ok('couplet not covered',await p.evaluate(()=>{const c=document.querySelector('#c1033').getBoundingClientRect(),q=document.querySelector('#panel').getBoundingClientRect();return innerWidth>960?c.right<=q.left+12:c.bottom<=q.top&&c.top>50}));
- await p.click('[data-keep]');await p.click('[aria-label=Sau]');ok('next',await p.locator('#c1035.on').count()==1);await p.click('[data-shut]');
- await p.click('#bToc');ok('saved listed',(await p.textContent('#tocIn')).includes('đã lưu'));await p.waitForTimeout(200);await p.click('#toc [data-x]');
+ await p.click('[aria-label=Sau]');ok('next',await p.locator('#c1035.on').count()==1);await p.click('[data-shut]');
+ await p.click('#bToc');ok('contents open',await p.isVisible('#toc'));await p.waitForTimeout(200);await p.click('#toc [data-x]');
  await p.click('#bSet');await p.click('#sSize [data-v="23"]');await p.click('#sSize [data-v="0"]');await p.click('#set [data-x]');await p.locator('[data-s]').nth(3).click();await p.waitForTimeout(600);ok('passage, one paragraph',await p.locator('#panel > p').count()==1);
  ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.goto('http://localhost:8123/#cau-3253');await p.reload();await p.waitForSelector('#c1');await p.waitForTimeout(400);ok('link scrolls, nothing opens',await p.isHidden('#panel')&&await p.evaluate(()=>document.querySelector('#c3253').getBoundingClientRect().top<innerHeight));
