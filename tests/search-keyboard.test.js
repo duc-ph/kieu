@@ -1,0 +1,13 @@
+// The search box must fit the space above a phone keyboard, simulated with a fake visualViewport.
+const {chromium}=require('playwright'),fs=require('fs'),D=require('path').join(__dirname,'..');
+(async()=>{const b=await chromium.launch();await Promise.all([[402,680,330,0],[402,680,330,120],[360,560,250,60],[1200,800,800,0]].map(async([w,h,vh,vt])=>{const p=await b.newPage({viewport:{width:w,height:h}});
+const ok=(n,v)=>{console.log(w,vt,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};p.on('pageerror',e=>ok('error '+e.message,0));
+await p.addInitScript(()=>{const v=new EventTarget();Object.assign(v,{height:innerHeight,width:innerWidth,offsetTop:0,offsetLeft:0,scale:1});Object.defineProperty(window,'visualViewport',{value:v})});
+await p.route('http://k/**',r=>{const j=r.request().url().endsWith('json');r.fulfill({contentType:j?'application/json':'text/html',body:fs.readFileSync(D+(j?'/kieu.json':'/index.html'))})});
+await p.goto('http://k/');await p.waitForSelector('#c1');await p.evaluate(()=>{document.querySelector('#c1033').scrollIntoView()});await p.waitForTimeout(300);const y=await p.evaluate(()=>scrollY);
+await p.evaluate(()=>document.querySelector('#bFind').click());await p.evaluate(([a,t])=>{visualViewport.height=a;visualViewport.offsetTop=t;visualViewport.dispatchEvent(new Event('resize'))},[vh,vt]);
+const m=()=>p.evaluate(()=>{const q=document.querySelector('#q').getBoundingClientRect(),f=document.querySelector('#find').getBoundingClientRect(),v=visualViewport,r=document.querySelector('#res');return{field:q.top>=v.offsetTop&&q.bottom<=v.offsetTop+v.height,fill:Math.abs(f.top-v.offsetTop)<1&&Math.abs(f.bottom-v.offsetTop-v.height)<1&&f.left==0&&f.width==innerWidth,scrolls:r.scrollHeight>r.clientHeight}});
+for(const q of ['','xap xi','cập','a']){await p.fill('#q',q);await p.waitForTimeout(60);const a=await m();ok(`"${q}": field visible`,a.field);if(w<=700)ok(`"${q}": fills the space`,a.fill)}
+if(w<=700){await p.evaluate(()=>document.querySelector('#res').scrollTop=400);const a=await m();ok('results scroll, field stays',a.scrolls&&a.field&&await p.evaluate(()=>document.querySelector('#res').scrollTop)==400);await p.fill('#q','cập');await p.waitForTimeout(60);ok('new search starts at the top',await p.evaluate(()=>document.querySelector('#res').scrollTop)==0)}
+if(process.argv[2]){await p.evaluate(()=>document.querySelector('#look').click());await p.screenshot({path:`${process.argv[2]}/s${w}_${vt}.png`})}
+await p.click('#find [data-x]');await p.waitForTimeout(200);ok('closing keeps the page where it was',await p.evaluate(()=>scrollY)==y);await p.close()}));await b.close()})()

@@ -22,7 +22,7 @@ Then open <http://localhost:8000>.
 - `kieu.json`: the verse and explanations, one passage per line.
 - `icon.svg`, `icon.png`, `apple-touch-icon.png`: the browser tab and home screen icons.
 - `tests/check_data.py`: checks the data.
-- `tests/page.test.js`, `tests/reading-position.test.js`, `tests/touch.test.js`: check the page at phone and desktop sizes (need Playwright).
+- `tests/page.test.js`, `tests/reading-position.test.js`, `tests/touch.test.js`, `tests/search-keyboard.test.js`: check the page at phone and desktop sizes (need Playwright).
 
 Fields in `kieu.json`:
 
