@@ -2,7 +2,7 @@
 
 **Read it at <https://duc-ph.github.io/kieu/>**
 
-A web page for reading all 3,254 lines of *Truyện Kiều* (*The Tale of Kiều*, also *Đoạn trường tân thanh*) by Nguyễn Du. By default it shows only the verse, with chapter and passage titles. Tap a couplet to see a paraphrase in modern Vietnamese and notes on hard words and allusions; tap a passage title for a summary.
+A web page for reading all 3,254 lines of *Truyện Kiều* (*The Tale of Kiều*, also *Đoạn trường tân thanh*) by Nguyễn Du. By default it shows only the verse. Tap a couplet to see a paraphrase in modern Vietnamese and notes on hard words and allusions, and from there a summary of the passage. The scenes in the contents list are this project's own divisions; the original poem has none.
 
 It also has contents by scene, search (with or without accents), text sizes and a light/dark switch. The last reading position is kept in each reader's own browser, and nothing is sent anywhere. The interface and the explanations are entirely in Vietnamese.
 
