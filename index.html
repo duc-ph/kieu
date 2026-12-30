@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Đọc Truyện Kiều</title>
+<meta name="claude:search" content="Trang đọc trọn vẹn Truyện Kiều (Đoạn trường tân thanh) của Nguyễn Du, đủ 3.254 câu. Chạm vào một cặp câu để xem diễn xuôi và chú thích từ cổ, điển tích; chạm vào tên đoạn để xem tóm tắt. Có mục lục theo cảnh, tìm kiếm, đánh dấu và chỉnh cỡ chữ. Toàn bộ bằng tiếng Việt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafa,#1c0f1a);--ink:light-dark(#2b1425,#f6e6ea);--soft:light-dark(#75566a,#c3a3b5);--panel:light-dark(#fbe6e6,#301a2c);--on:light-dark(#f7cfd2,#54243f);--line:light-dark(#ecc9cd,#50304a);--red:light-dark(#a8123f,#ff91a8);--btn:light-dark(#a8123f,#c22a57);--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 12px;border-radius:8px}
+button:hover{background:var(--on)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+header{position:relative;height:clamp(300px,46vh,440px);overflow:hidden;background:#7d3a63;color:#fff}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+.title{position:relative;height:100%;max-width:1160px;margin:auto;padding:26px 20px;display:flex;flex-direction:column;align-items:flex-start}
+h1{font:700 clamp(46px,9vw,76px)/1.15 Charm,Literata,serif;margin:0}
+.title p{margin:4px 0 16px;max-width:22em}
+.title button{background:#fff;color:#8c1038;font-weight:600;padding:0 18px}.title button:hover{background:#ffe1e4}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:1160px;margin:auto;padding:6px 8px;display:flex;align-items:center;gap:2px}
+nav button{font-weight:600;font-size:15px}
+#where{flex:1;color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;padding-right:10px}
+main{max-width:1160px;margin:auto;padding:0 20px 45vh;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+#poem{max-width:640px;width:100%;margin:auto}
+#poem h2{font:700 clamp(28px,5vw,38px)/1.25 Charm,Literata,serif;color:var(--red);margin:64px 0 0}
+#poem h2+p{margin:2px 0 0;color:var(--soft)}
+#poem h3{margin:38px 0 8px;font-size:16px;line-height:1.35}
+#poem h3 button{font-weight:600;text-align:left;padding:8px 12px;margin-left:-12px;color:var(--soft);border-radius:8px}
+#poem h3 button::after{content:" · tóm tắt";font-weight:400;color:var(--red)}
+.c{position:relative;font-size:var(--fs);line-height:1.75;padding:3px 44px 3px 12px;margin-left:-12px;border-radius:8px;cursor:pointer}
+.c span{display:block}.c span+span{padding-left:2em;text-indent:-2em}.c span:first-child{padding-left:1.6em}
+.c:hover{background:var(--panel)}.c.on,h3 .on{background:var(--on)!important}
+.c i{position:absolute;right:10px;bottom:5px;font:13px/1.9 Literata,serif;color:var(--soft)}
+.c.kept::before{content:"";position:absolute;right:12px;top:10px;width:10px;height:15px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+#panel{position:fixed;inset:auto 0 0;z-index:6;max-height:56vh;overflow:auto;overscroll-behavior:contain;background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #2b142540;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.bar{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;margin:0 -12px;padding-top:6px;z-index:1}
+.bar b{flex:1;padding-left:12px;font-size:15px}
+.verse{font-size:19px;line-height:1.6;margin:6px 0 14px}.verse span{display:block}
+#panel mark{background:none;color:var(--red);font-weight:600}
+#panel p{margin:0 0 12px}#panel h4{margin:0;font-size:14px;color:var(--soft);font-weight:600}
+dl{margin:16px 0 0;border-top:1px solid var(--line)}dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600;color:var(--red)}dd{margin:0}
+#ask{margin-top:18px}#ask div{display:flex;gap:8px;margin-top:6px}
+input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg)}
+.go{background:var(--btn);color:#fff;font-weight:600}.go:hover{background:#7d0c2e}
+#answer{white-space:pre-wrap;margin-top:12px}
+dialog{border:0;padding:0;width:min(620px,calc(100vw - 24px));max-height:86vh;border-radius:16px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#2b1425a0}
+.top{position:sticky;top:0;background:var(--bg);padding:14px 18px 10px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.top strong{flex:1;font-size:18px}
+.in{padding:8px 18px 22px}
+.in summary{padding:11px 0;font-weight:600;cursor:pointer}
+.in button.r{display:block;width:100%;text-align:left;padding:8px 10px;line-height:1.4}
+.r small{display:block;color:var(--soft);font-size:14px}
+.set{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}.set button{border:1px solid var(--line)}.set [aria-pressed=true]{background:var(--btn);color:#fff}
+.hint{color:var(--soft)}
+@media(max-width:480px){nav button{padding:0 9px}:root{--fs:clamp(15.5px,4.4vw,18px)}.title p{max-width:15.5em}main{padding-inline:16px}.c{padding-right:4px;letter-spacing:-.01em}.c span:first-child{padding-left:1.1em}.c i{top:4px;bottom:auto}.c.kept::before{right:40px}}@media(max-width:700px){#moon{transform:translate(290px,142px) scale(.62)}}
+@media(min-width:960px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,1fr) 420px}main:has(#panel:not([hidden])) #poem{margin:0}#panel{position:sticky;top:76px;margin-top:40px;inset-block-end:auto;align-self:start;max-height:calc(100vh - 96px);border-radius:16px;box-shadow:none}}
+@media(prefers-reduced-motion:no-preference){.c{transition:background .15s}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 1200 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d2f5c"/><stop offset="1" stop-color="#ee9a9d"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d97f90"/><stop offset="1" stop-color="#7a345f"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1200v320H0z"/>
+<g id="moon"><circle cx="850" cy="138" r="92" fill="#ffe9dd"/><path d="M850 46a92 92 0 0 1 0 184 120 120 0 0 0 0-184z" fill="#fbd3c8"/></g>
+<path fill="#d98397" d="M0 282c90-60 150-70 230-22 70-62 160-86 250-14 70-40 130-30 210 24 90-46 200-40 290 4 80-34 150-30 220-8v60H0z"/>
+<path fill="#b25c80" d="M0 306c70-34 170-40 260-6 90-30 170-20 260 14h680v20H0z"/>
+<path fill="url(#w)" d="M0 316h1200v124H0z"/>
+<g fill="#ffe0d6"><path d="M790 328h120v3H790zM812 342h78v3h-78zM800 358h104v3H800zM826 376h50v3h-50z"/></g>
+<g><path fill="#4a1b3d" d="M596 352h78q-10 16-26 16h-30q-16 0-22-16z"/><path fill="#fff1ea" d="M632 280q36 30 34 66h-34z"/><path fill="#f2b9b4" d="M628 290q-26 26-26 56h26z"/><path fill="#4a1b3d" d="M629 274h3v78h-3z"/></g>
+<g fill="#3a1231"><path d="M960 440c20-60 90-84 240-92v92z"/><path d="M1046 356h112v-70h-112z"/><path d="M1016 296q30-6 42-34h88q12 28 42 34l-6 8h-160zM1036 232q24-6 34-28h64q10 22 34 28l-6 8h-120zM1064 238h76v28h-76z"/></g>
+<g fill="#ffc9b0"><path d="M1062 306h20v36h-20zM1092 306h20v36h-20zM1122 306h20v36h-20zM1080 244h44v14h-44z"/></g>
+<path fill="none" stroke="#3a1231" stroke-width="5" d="M1200 60q-70 10-120 62M1150 78q-10 30-34 44M1180 64q-40-14-70 0"/>
+<g fill="#ffb3c0"><circle cx="1080" cy="122" r="9"/><circle cx="1096" cy="108" r="7"/><circle cx="1116" cy="124" r="9"/><circle cx="1132" cy="104" r="8"/><circle cx="1108" cy="62" r="8"/><circle cx="1130" cy="60" r="6"/><circle cx="1158" cy="74" r="9"/></g>
+</svg>
+<div class="title"><h1 lang="vi">Truyện Kiều</h1><p>Nguyễn Du. Chạm vào cặp câu nào để xem giải nghĩa.</p><button id="resume" hidden></button></div>
+</header>
+<nav><div><button id="bToc">Mục lục</button><button id="bFind">Tìm</button><button id="bSet" aria-label="Cỡ chữ">Aa</button><span id="where"></span></div></nav>
+<main><article id="poem" lang="vi"><p id="load">Đang tải truyện…</p></article>
+<aside id="panel" aria-live="polite" hidden></aside></main>
+
+<dialog id="toc" aria-label="Mục lục"><div class="top"><strong>Mục lục</strong><button data-x>Đóng</button></div><div class="in" id="tocIn"></div></dialog>
+<dialog id="find" aria-label="Tìm"><div class="top"><input id="q" type="search" placeholder="Một từ, hoặc số câu" aria-label="Tìm trong truyện"><button data-x>Đóng</button></div><div class="in" id="res"></div></dialog>
+<dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x>Đóng</button></div><div class="in"><div class="set" id="sSize"></div>
+<p class="hint">Văn bản lấy từ bản quốc ngữ trên <a href="https://vi.wikisource.org/wiki/Truy%E1%BB%87n_Ki%E1%BB%81u">Wikisource tiếng Việt</a><span id="fixes">, đã sửa 47 lỗi gõ</span>. Các bản in khác có thể khác vài chữ. Phần giải nghĩa do Claude viết, không trích từ sách chú giải nào, nên hãy đối chiếu bản khảo cứu trước khi trích dẫn.</p></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('kieu.'+k));localStorage.setItem('kieu.'+k,JSON.stringify(v))}catch{return null}};
+let secs=[],byLine={},order=[],sel=null,size=store('size')||0,kept=new Set(store('kept')||[]),sample=null,ctl=null;
+const wide=matchMedia('(min-width:960px)');
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const root=document.documentElement;
+
+function applySize(){size?root.style.setProperty('--fs',size+'px'):root.style.removeProperty('--fs')}
+function opts(id,list,cur,fn){$(id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v==cur}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);settings()}}}
+function settings(){
+  opts('sSize',[[17,'Nhỏ'],[0,'Vừa'],[23,'Lớn'],[27,'Rất lớn']],size,v=>{size=+v;store('size',size);applySize()});
+}
+function mark(line,g){ // wrap annotated words of one verse line
+  const low=line.toLowerCase(),hits=[];
+  for(const[t]of g){const i=low.indexOf(t.toLowerCase());if(i>=0&&!hits.some(h=>i<h[1]&&i+t.length>h[0]))hits.push([i,i+t.length])}
+  hits.sort((a,b)=>a[0]-b[0]);let o='',p=0;for(const[a,b]of hits){o+=esc(line.slice(p,a))+'<mark>'+esc(line.slice(a,b))+'</mark>';p=b}
+  return o+esc(line.slice(p));
+}
+const para=v=>`<p>${esc(v)}</p>`;
+function render(){
+  let h='';
+  for(const s of secs){
+    if(s.ch)h+=`<h2>${esc(s.ch[0])}</h2><p>${esc(s.ch[1])}</p>`;
+    h+=`<h3><button data-s="${s.s}" id="s${s.s}">${esc(s.tv)}</button></h3>`;
+    for(const c of s.c)h+=`<div class="c${kept.has(c.n)?' kept':''}" id="c${c.n}" data-c="${c.n}" role="button" tabindex="0"><span>${esc(c.a)}</span><span>${esc(c.b)}</span>${(c.n+1)%10==0||(c.n%10==5)?`<i>${c.n%10==5?c.n:c.n+1}</i>`:''}</div>`;
+  }
+  $('poem').innerHTML=h;
+}
+function show(id,quiet){ // id: 'c12' couplet or 's9' passage
+  const n=+id.slice(1),isC=id[0]=='c',c=isC?byLine[n]:null,s=isC?c.sec:secs.find(x=>x.s==n);
+  if(!s)return;
+  document.querySelector('#poem .on')?.classList.remove('on');$(id).classList.add('on');
+  const same=sel==id;sel=id;if(!same&&ctl){ctl.abort();ctl=null}
+  const old=same?[$('aq')?.value,$('answer')?.textContent]:[];
+  const i=order.indexOf(id),p=$('panel');
+  p.innerHTML=`<div class="bar"><b>${isC?`Câu ${n}–${n+1}`:`Câu ${s.s}–${s.e}`}</b><button data-go="${order[i-1]||''}" ${i?'':'disabled'} aria-label="Trước">←</button><button data-go="${order[i+1]||''}" ${i<order.length-1?'':'disabled'} aria-label="Sau">→</button>${isC?`<button data-keep="${n}" aria-pressed="${kept.has(n)}">${kept.has(n)?'Đã lưu':'Lưu'}</button>`:''}<button data-shut>Đóng</button></div>`
+  +(isC?`<div class="verse" lang="vi"><span>${mark(c.a,c.g)}</span><span>${mark(c.b,c.g)}</span></div>${para(c.v)}`
+    +(c.g.length?`<dl>${c.g.map(g=>`<div><dt lang="vi">${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl>`:'')
+    +`<p style="margin-top:14px"><button data-go="s${s.s}" style="padding:0 10px;margin-left:-10px;color:var(--red);text-align:left">Cả đoạn này nói gì?</button></p>`
+   :`<div class="verse"><span lang="vi">${esc(s.tv)}</span></div>${para(s.sv)}`)
+  +`<form id="ask" ${sample?'':'hidden'}><label for="aq"><h4>Chưa rõ? Hỏi Claude về đoạn này</h4></label><div><input id="aq" autocomplete="off" placeholder="Vì sao nàng nói vậy?"><button class="go">Hỏi</button></div><div id="answer" style="display:block"></div></form>`;
+  p.hidden=false;if(!same)p.scrollTop=0;
+  if(old[0])$('aq').value=old[0];if(old[1])$('answer').textContent=old[1];
+  if(!quiet){
+    const r=$(id).getBoundingClientRect(),bottom=wide.matches?innerHeight-20:p.getBoundingClientRect().top-12;
+    if(r.top<70||r.bottom>bottom)scrollTo({top:scrollY+r.top-Math.max(76,Math.min(130,bottom-r.height)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }
+}
+function shut(){$('panel').hidden=true;if(ctl)ctl.abort();const e=document.querySelector('#poem .on');e?.classList.remove('on');e?.focus({preventScroll:true});sel=null}
+function jump(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(sel)shut();$(id)?.scrollIntoView({block:'start'})}
+function coupletOf(n){n=Math.max(1,Math.min(3254,n));return 'c'+(n%2?n:n-1)}
+
+function toc(){
+  let h='';const k=[...kept].filter(n=>byLine[n]).sort((a,b)=>a-b);
+  if(k.length)h+=`<details open><summary>Những câu đã lưu</summary>${k.map(n=>row(byLine[n])).join('')}</details>`;
+  const cur=current();let open=false;
+  secs.forEach((s,i)=>{if(s.ch){const next=secs.findIndex((x,j)=>j>i&&x.ch),end=next<0?1e9:secs[next].s;
+    h+=(open?'</details>':'')+`<details ${cur>=s.s&&cur<end?'open':''}><summary><span lang="vi">${esc(s.ch[0])}</span> <span class="hint" style="font-weight:400">${s.s}</span></summary>`;open=true}
+    h+=`<button class="r" data-j="s${s.s}"><span lang="vi">${esc(s.tv)}</span><small>Câu ${s.s}–${s.e}</small></button>`});
+  $('tocIn').innerHTML=h+'</details>';
+}
+const row=(c,x)=>`<button class="r" data-j="c${c.n}"><span lang="vi">${esc(c.a)}<br>${esc(c.b)}</span><small>${x?esc(x)+' · ':''}Câu ${c.n}</small></button>`;
+function search(){
+  const q=$('q').value.trim().normalize('NFC');
+  if(!q){$('res').innerHTML='<p class="hint">Gõ có dấu hoặc không dấu (“tram nam”), tìm theo ý trong phần giải nghĩa, hoặc gõ số câu để tới thẳng câu đó.</p>';return}
+  if(/^\d+$/.test(q)){const n=+q;$('res').innerHTML=n>=1&&n<=3254?row(byLine[+coupletOf(n).slice(1)]):'<p>Truyện có từ câu 1 đến câu 3.254.</p>';return}
+  const exact=plain(q)!=q.toLowerCase(),k=exact?q.toLowerCase():plain(q),V=[],M=[];
+  for(const n in byLine){const c=byLine[n];if((exact?c.low:c.pl).includes(k))V.push(c);else if(c.v.toLowerCase().includes(q.toLowerCase()))M.push(c)}
+  const cut=(a,f)=>a.slice(0,60).map(f).join('')+(a.length>60?`<p class="hint">${a.length-60} kết quả nữa. Gõ thêm từ để thu hẹp.</p>`:'');
+  $('res').innerHTML=(V.length?`<p><b>Trong truyện: ${V.length}</b></p>`+cut(V,c=>row(c)):'')+(M.length?`<p><b>Trong phần giải nghĩa: ${M.length}</b></p>`+cut(M,c=>row(c,c.v)):'')||'<p>Không tìm thấy. Thử ít từ hơn hoặc bỏ dấu.</p>';
+}
+let cur=1;const current=()=>cur;
+function track(){
+  let lo=0,hi=secs.length-1;while(lo<hi){const m=(lo+hi+1)>>1;$('s'+secs[m].s).getBoundingClientRect().top<120?lo=m:hi=m-1}
+  const s=secs[lo];let n=s.s;for(const c of s.c){if($('c'+c.n).getBoundingClientRect().top<120)n=c.n;else break}
+  cur=n;$('where').textContent=scrollY>300?`${n} / 3254`:'';if(scrollY>300)store('at',n);
+}
+async function ask(e){
+  e.preventDefault();const q=$('aq').value.trim(),out=$('answer');if(!q||!sample)return;
+  const isC=sel[0]=='c',n=+sel.slice(1),c=isC?byLine[n]:null,s=isC?c.sec:secs.find(x=>x.s==n);
+  if(ctl)ctl.abort();const my=ctl=new AbortController();out.textContent='Đang nghĩ…';
+  const say=t=>{const o=$('answer');if(ctl==my&&o)o.textContent=t};
+  try{
+    const r=await sample(`Bạn giúp một người đọc Truyện Kiều của Nguyễn Du, quen tiếng Việt đời thường nhưng khó hiểu lời văn cổ. Chỉ trả lời bằng tiếng Việt hiện đại, dưới 150 chữ, văn bản thường, không markdown. Nếu các nhà chú giải hiểu khác nhau hoặc bạn không chắc, hãy nói rõ.\n\nĐoạn (câu ${s.s}–${s.e}, ${s.tv}):\n${s.c.map(x=>x.a+'\n'+x.b).join('\n')}\n\nTóm tắt: ${s.sv}\n${isC?`\nNgười đọc đang xem câu ${n}–${n+1}:\n${c.a}\n${c.b}\nLời giải đã có: ${c.v}\n`:''}\nCâu hỏi: ${q}`,{signal:my.signal,onText:({text})=>say(text=='Thinking...'?'Đang nghĩ…':text)});
+    say(r.text);
+  }catch(x){if(my.signal.aborted)return;if(x.code=='not_granted'){sample=null;$('ask').hidden=true}else say(x.code=='rate_limited'?'Claude đang bận. Đợi một phút rồi hỏi lại.':'Chưa có câu trả lời. Hãy kiểm tra kết nối rồi hỏi lại.')}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-c],[data-s],[data-go],[data-keep],[data-shut],[data-j],[data-x]');if(!t)return;const d=t.dataset;
+  if('c'in d){if(String(getSelection()))return;sel=='c'+d.c?shut():show('c'+d.c)}
+  else if('s'in d)sel=='s'+d.s?shut():show('s'+d.s);
+  else if(d.go)show(d.go);
+  else if('keep'in d){const n=+d.keep;kept.has(n)?kept.delete(n):kept.add(n);store('kept',[...kept]);$('c'+n).classList.toggle('kept',kept.has(n));t.textContent=kept.has(n)?'Đã lưu':'Lưu';t.setAttribute('aria-pressed',kept.has(n))}
+  else if('shut'in d)shut();else if(d.j)jump(d.j);else if('x'in d)t.closest('dialog').close();
+});
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.target.matches('input'))return;
+  if((e.key=='Enter'||e.key==' ')&&e.target.matches('.c')){e.preventDefault();show(e.target.id)}
+  else if(e.key=='Escape'&&sel)shut();
+  else if(sel&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();const n=order[order.indexOf(sel)+(e.key=='ArrowRight'?1:-1)];if(n)show(n)}
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
+$('panel').addEventListener('submit',ask);
+$('bToc').onclick=()=>{if(!secs.length)return;toc();$('toc').showModal();$('tocIn').querySelectorAll('details[open]').forEach(d=>{if(!d.querySelector('[data-j^=c]'))d.scrollIntoView({block:'nearest'})})};
+$('bFind').onclick=()=>{if(!secs.length)return;search();$('find').showModal();$('q').focus()};
+$('q').oninput=search;$('bSet').onclick=()=>{settings();$('set').showModal()};
+applySize();settings();
+
+function fromHash(){const m=/^#cau-(\d+)$/.exec(location.hash);if(m)jump(coupletOf(+m[1]));return !!m}
+async function start(state){
+  try{
+    const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();
+  }catch{$('load').textContent='Chưa tải được truyện. Hãy kiểm tra kết nối rồi tải lại trang.';return}
+  for(const s of secs){order.push('s'+s.s);for(const c of s.c){c.sec=s;c.low=(c.a+' '+c.b).toLowerCase();c.pl=plain(c.low);byLine[c.n]=c;order.push('c'+c.n)}}
+  render();
+  const at=store('at');if(at>1&&byLine[at]){$('resume').textContent=`Đọc tiếp từ câu ${at}`;$('resume').hidden=false;$('resume').onclick=()=>$('c'+at).scrollIntoView()}
+  if(state?.at){$('c'+state.at)?.scrollIntoView();if(state.sel&&$(state.sel)){show(state.sel,true);if(state.q)$('aq').value=state.q}}
+  else fromHash();
+  addEventListener('hashchange',fromHash);
+  let tick=0;addEventListener('scroll',()=>{if(!tick)tick=setTimeout(()=>{tick=0;track()},120)},{passive:true});
+  window.claude?.hot?.snapshot?.(()=>({at:scrollY>300?cur:0,sel,q:$('aq')?.value||''}));
+  window.claude?.use?.('sample').then(f=>{sample=f;if(f&&$('ask'))$('ask').hidden=false}).catch(()=>{});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>

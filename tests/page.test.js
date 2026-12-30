@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');
+(async()=>{const S=require('path').join(__dirname,'..');const srv=http.createServer((q,r)=>{const f=S+(q.url=='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('json')?'application/json':'text/html'});r.end(fs.readFileSync(f))}).listen(8123);
+const b=await chromium.launch();
+await Promise.all([['m',390,800,'light'],['w',1200,850,'dark']].map(async([k,w,h,t])=>{
+ const p=await b.newPage({viewport:{width:w,height:h},colorScheme:t});const er=[];p.on('pageerror',e=>er.push(e.message));
+ await p.addInitScript(()=>{window.claude={use:async()=>async(q,o)=>{o.onText({text:'partial'});return{text:'ANSWER '+q.length}}}});
+ await p.goto('http://localhost:8123/');await p.waitForSelector('#c1');const ok=(n,v)=>{console.log(k,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};
+ ok('nothing open on load',await p.isHidden('#panel'));
+ ok('1627 couplets',await p.locator('.c').count()==1627);
+ await p.click('#c1');ok('tap opens',await p.isVisible('#panel'));await p.click('#c1');ok('tap again closes',await p.isHidden('#panel'));
+ await p.click('#bFind');await p.fill('#q','lau ngung bich');await p.locator('[data-j]').first().click();ok('search jumps, panel closed',await p.isHidden('#panel')&&!(await p.isVisible('#find')));
+ ok('jump landed',await p.evaluate(()=>{const t=document.querySelector('#c1033').getBoundingClientRect().top;return t>50&&t<300}));
+ await p.click('#c1033');await p.waitForTimeout(700);
+ ok('couplet not covered',await p.evaluate(()=>{const c=document.querySelector('#c1033').getBoundingClientRect(),q=document.querySelector('#panel').getBoundingClientRect();return innerWidth>960?c.right<=q.left+12:c.bottom<=q.top&&c.top>50}));
+ await p.fill('#aq','why?');await p.click('.go');await p.waitForTimeout(200);ok('ask',(await p.textContent('#answer')).startsWith('ANSWER'));
+ await p.click('[data-keep]');await p.click('[aria-label=Sau]');ok('next',await p.locator('#c1035.on').count()==1);await p.click('[data-shut]');
+ await p.click('#bToc');ok('saved listed',(await p.textContent('#tocIn')).includes('đã lưu'));await p.waitForTimeout(200);await p.click('#toc [data-x]');
+ await p.click('#bSet');await p.click('#sSize [data-v="23"]');await p.click('#sSize [data-v="0"]');await p.click('#set [data-x]');await p.locator('[data-s]').nth(3).click();await p.waitForTimeout(600);ok('passage, one paragraph',await p.locator('#panel > p').count()==1);
+ ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto('http://localhost:8123/#cau-3253');await p.reload();await p.waitForSelector('#c1');await p.waitForTimeout(400);ok('link scrolls, nothing opens',await p.isHidden('#panel')&&await p.evaluate(()=>document.querySelector('#c3253').getBoundingClientRect().top<innerHeight));
+ ok('no page errors '+er,!er.length)}));
+await b.close();srv.close()})();
