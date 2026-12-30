@@ -1,4 +1,4 @@
-# Truyện Kiều reader
+# Truyen Kieu reader
 
 **Read it at <https://duc-ph.github.io/truyen-kieu/>**
 
