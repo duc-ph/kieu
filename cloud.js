@@ -9,7 +9,7 @@ const app=initializeApp({apiKey:'AIzaSyBJV-1q169qHhuDj8cQ0R2U6O_zSm908ww',authDo
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode='en';
 
 export const saved=new Set(); // couplet line numbers
-let page,view='in',note='',busy=false,timer=0,place=null,signed=false;
+let page,view='in',note='',busy=false,timer=0,place=null,signed=false,started=false;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 export const ready=()=>signed;
 const mine=()=>doc(db,'users',auth.currentUser.uid);
@@ -23,7 +23,7 @@ const ERR={'auth/invalid-credential':'Wrong email or password.','auth/wrong-pass
 export async function start(p){
   page=p;await auth.authStateReady();
   let first;const loaded=new Promise(r=>first=r);
-  onAuthStateChanged(auth,u=>arrive(u).finally(first));await loaded;
+  onAuthStateChanged(auth,u=>arrive(u).finally(first));await loaded;started=true;
 }
 async function arrive(u){
   saved.clear();signed=false;
@@ -38,6 +38,7 @@ async function arrive(u){
       // a newer place from another device wins, even if this page has already moved a little
       if(d.at&&d.atTime>l.t0){if(d.at!=l.at)page.resume(d.at)}else if(l.at>1&&l.at!=d.at)moved(l.at,l.t);
       const n=want.get();if(n){if(!saved.has(n))await save(n);want.clear();$('acc').close();page.back(n)}
+      else if(started)$('acc').close(); // just signed in: back to reading
     }catch(e){note='Couldn’t load your saved lines.'}
     view='me';
   }else view=u?'verify':'in';

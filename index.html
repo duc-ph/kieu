@@ -210,7 +210,7 @@ function kept(){
   document.querySelectorAll('#poem .kept').forEach(e=>e.classList.remove('kept'));for(const n of cloud?.saved||[])$('c'+n)?.classList.add('kept');
   const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n)}
 }
-function loadCloud(){return loading||=import('./cloud.js?v=a7fd23b2').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
+function loadCloud(){return loading||=import('./cloud.js?v=6f30a1e2').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
 async function account(n){
   const waiting=!cloud?.ready();
   if(waiting){$('accIn').innerHTML=SPIN;$('acc').showModal()}
