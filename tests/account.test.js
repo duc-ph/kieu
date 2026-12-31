@@ -40,7 +40,7 @@ const shot=(p,n)=>shots&&p.screenshot({path:`${shots}/acc-${n}.png`});
 const tap=(p,s)=>p.evaluate(s=>document.querySelector(s).click(),s);
 async function email(b){
   const e=`c${id}@x.vn`,x=await context(b),p=await page(x);await p.waitForSelector('#c1');
-  ok('no Firebase before it is needed',await p.evaluate(()=>!performance.getEntriesByType('resource').some(r=>/firebase|cloud\.js/.test(r.name))));
+  ok('no bookmark in the top bar when signed out',await p.isHidden('#bSaved'));ok('no Firebase before it is needed',await p.evaluate(()=>!performance.getEntriesByType('resource').some(r=>/firebase|cloud\.js/.test(r.name))));
   await p.evaluate(()=>document.querySelector('#c1033').scrollIntoView());await p.waitForTimeout(300);await tap(p,'#c1035');await shot(p,'panel');
   let open;const slow=new Promise(r=>open=r);await x.route('**/firebase-app.js',async r=>{await slow;r.fallback()});await p.click('[data-keep]');await p.waitForSelector('#accIn .spin');ok('only a spinner while loading',(await p.textContent('#accIn')).trim()=='');await shot(p,'spin');open();await p.waitForSelector('#accIn form');await shot(p,'signin');
   await p.fill('[name=pass]','abc');await p.click('[data-a=eye]');ok('eye shows the password',await p.getAttribute('[name=pass]','type')=='text');await p.click('[data-a=up]');await shot(p,'signup');await p.fill('[name=email]',e);await p.fill('[name=pass]',pass);await p.click('form .main');
@@ -78,8 +78,8 @@ async function google(b){
   const [w]=await Promise.all([p.waitForEvent('popup'),p.click('[data-a=google]')]);await w.waitForLoadState('load');
   await w.evaluate(()=>document.querySelector('#add-account-button').click());await w.evaluate(m=>{const e=document.querySelector('#email-input');e.value=m;e.dispatchEvent(new Event('input',{bubbles:true}))},`g${id}@gmail.com`);await w.evaluate(()=>{document.querySelector('#display-name-input').value='Thúy <i>Kiều</i>';document.querySelector('#sign-in').click()});
   await p.waitForSelector('#c3.kept');await p.waitForFunction(()=>!document.querySelector('#acc').open);ok('Google: saved straight after signing in',await p.locator('#c3.on').count()==1);
-  await p.reload();await p.waitForSelector('#c3.kept');ok('still signed in after a reload',true);
-  await p.click('#bAcc');await p.waitForSelector('#accIn .mail');ok('name first, email below',await p.textContent('#accT')=='Thúy <i>Kiều</i>'&&(await p.textContent('#accIn .mail'))==`g${id}@gmail.com`);await shot(p,'name');await p.click('[data-a=out]');await p.waitForSelector('#accIn form');ok('sign out clears the marks',await p.locator('.kept').count()==0);
+  await p.reload();await p.waitForSelector('#c3.kept');ok('still signed in after a reload',await p.isVisible('#bSaved'));
+  await p.click('#bAcc');await p.waitForSelector('#accIn .mail');ok('name first, email below',await p.textContent('#accT')=='Thúy <i>Kiều</i>'&&(await p.textContent('#accIn .mail'))==`g${id}@gmail.com`);await shot(p,'name');await p.click('[data-a=out]');await p.waitForSelector('#accIn form');ok('sign out clears the marks and the bookmark',await p.locator('.kept').count()==0&&await p.isHidden('#bSaved'));
   // closing the dialog drops the wish to save
   await p.click('#acc [data-x]');await tap(p,'#c5');await p.click('[data-keep]');await p.waitForSelector('#accIn form');await p.click('#acc [data-x]');await p.waitForFunction(()=>!localStorage['kieu.want'],null,{timeout:2000}).catch(()=>{});ok('closing cancels the save',await p.evaluate(()=>!localStorage['kieu.want']));
 }

@@ -36,7 +36,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav div{max-width:calc(var(--col) + 24px);margin:auto;padding:2px 0;display:flex;align-items:center}
 nav button{font-size:14px;color:var(--soft);position:relative}@media(hover:hover){nav button:hover{color:var(--red)}}
 .ico{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--soft)}.ico svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.ico:hover{color:var(--red)}}#bToc svg{stroke-width:1.8}#bSet{font-size:16px}nav #home{display:none}
-nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSaved{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-dark]) .sun,[data-dark] .moon{display:none}
+nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSaved{margin-right:auto}:root:not([data-user]) #bSaved{display:none}:root:not([data-user],.saved) #bSet{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-dark]) .sun,[data-dark] .moon{display:none}
 #where{color:var(--soft);font-size:13px;white-space:nowrap;text-align:right;padding:0 12px 0 24px;font-variant-numeric:tabular-nums}
 main{margin:auto;padding:0 20px 58vh;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 #poem{max-width:var(--col);width:100%;margin:auto}
@@ -205,6 +205,7 @@ async function copy(n,b){
 }
 const verse=c=>`${esc(c.a)}<br>${esc(c.b)}`;
 function kept(){
+  root.toggleAttribute('data-user',cloud.ready()); // shows the bookmark in the top bar
   if(savedPage)return renderSaved();
   document.querySelectorAll('#poem .kept').forEach(e=>e.classList.remove('kept'));for(const n of cloud?.saved||[])$('c'+n)?.classList.add('kept');
   const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n)}
@@ -304,7 +305,7 @@ if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()
 $('bSet').onclick=()=>$('set').showModal();$('less').onclick=()=>step(-1);$('plus').onclick=()=>step(1);
 $('looks').onclick=e=>{const k=e.target.dataset.look;if(k){setLook(k);$('looks').querySelector(`[data-look=${k}]`).focus()}};
 addEventListener('keydown',e=>{if(e.key=='Tab'||e.key.startsWith('Arrow'))root.dataset.keys=''},true);addEventListener('pointerdown',()=>delete root.dataset.keys,true);
-setLook(look);$('look').onclick=()=>setLook(LOOKS[look][3]?store('day')||'light':store('night')||'dark');applySize();
+setLook(look);$('look').onclick=()=>setLook(LOOKS[look][3]?store('day')||'light':store('night')||'dark');applySize();root.toggleAttribute('data-user',!!store('user'));
 
 function fromHash(){const m=/^#(?:line|cau)-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
 async function start(state){
