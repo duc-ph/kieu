@@ -11,6 +11,9 @@
 :root{color-scheme:light;--base:19px;--fs:calc(var(--base)*var(--scale,1));--col:max(480px,calc(var(--fs)*22.5));--sans:"Be Vietnam Pro",system-ui,sans-serif;--serif:Literata,Georgia,serif}
 :root{--bg:#f7f3ea;--ink:#292a25;--soft:#6a665a;--panel:#efe8da;--tint:#f1e9da;--line:#d6cbb7;--red:#8c493d;--hero:#f1ebde;--wash:#4a4c45;--moon:#fffdf6}
 :root[data-look=dark]{color-scheme:dark;--bg:#1d1c17;--ink:#e9e3d5;--soft:#a9a291;--panel:#282620;--tint:#2a2721;--line:#413d33;--red:#d98b7b;--hero:#191813;--wash:#8b8a7d;--moon:#e9e0c8}
+:root[data-look=white]{--bg:#ffffff;--ink:#222322;--soft:#666762;--panel:#f4f4f1;--tint:#f5f3ee;--line:#dcdbd5;--red:#8c493d;--hero:#f7f7f4;--wash:#4a4c45;--moon:#ffffff}
+:root[data-look=sage]{--bg:#e4ebdd;--ink:#232a22;--soft:#566050;--panel:#d8e1d0;--tint:#d9e2d1;--line:#bcc9b3;--red:#7f3d32;--hero:#dbe4d3;--wash:#48523f;--moon:#f7faf1}
+:root[data-look=black]{color-scheme:dark;--bg:#000000;--ink:#d8d4ca;--soft:#9a958a;--panel:#161513;--tint:#1a1916;--line:#33302a;--red:#d98b7b;--hero:#0a0a09;--wash:#7d7c71;--moon:#ded6c0}
 *{box-sizing:border-box;min-width:0}
 /* no double-tap zoom: quick taps on couplets would zoom the page slightly; pinching still works */
 html{scroll-padding-top:72px;touch-action:manipulation}
@@ -33,7 +36,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav div{max-width:calc(var(--col) + 24px);margin:auto;padding:2px 0;display:flex;align-items:center}
 nav button{font-size:14px;color:var(--soft);position:relative}@media(hover:hover){nav button:hover{color:var(--red)}}
 .ico{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--soft)}.ico svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.ico:hover{color:var(--red)}}#bToc svg{stroke-width:1.8}#bSet{font-size:16px}nav #home{display:none}
-nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSaved{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-look=dark]) .sun,[data-look=dark] .moon{display:none}
+nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSaved{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-dark]) .sun,[data-dark] .moon{display:none}
 #where{color:var(--soft);font-size:13px;white-space:nowrap;text-align:right;padding:0 12px 0 24px;font-variant-numeric:tabular-nums}
 main{margin:auto;padding:0 20px 58vh;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 #poem{max-width:var(--col);width:100%;margin:auto}
@@ -65,7 +68,9 @@ dialog::backdrop{background:#1a1a1699}
 .in{padding:8px 18px 22px}
 .in button.r{display:block;width:100%;text-align:left;padding:8px 10px;line-height:1.5}
 .r small{display:block;color:var(--soft);font:13px/1.6 var(--sans)}
-.set{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;font-family:var(--sans);font-size:15px}.set button{border:1px solid var(--line)}.set [aria-pressed=true]{border-color:var(--red);color:var(--red)}
+#set{width:min(340px,100%);padding:14px 18px 20px;font-family:var(--sans);box-shadow:0 8px 30px #0000002b;margin:58px auto auto}#set::backdrop{background:none}
+.size{display:flex;align-items:center;gap:6px}.size button:not(.ico){width:56px;border:1px solid var(--line);border-radius:8px;padding:0;font-size:22px;line-height:1}.size output{width:64px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}.size .ico{margin:0 -10px 0 auto}
+#looks{display:flex;justify-content:space-between;margin-top:18px}#looks button{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;font:600 17px var(--serif)}#looks [aria-pressed=true]{outline:2px solid var(--red);outline-offset:2px}
 .in summary{padding:11px 0;font-weight:600;cursor:pointer}
 .hint{color:var(--soft);font:15px/1.6 var(--sans)}
 .c.kept::before{content:"";position:absolute;right:46px;top:10px;width:9px;height:14px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
@@ -88,7 +93,7 @@ dialog::backdrop{background:#1a1a1699}
 #find .top,#toc .top,#acc .top{flex:none}#res,#tocIn,#accIn{flex:1;overflow-y:auto;overscroll-behavior:contain}#res{padding-inline:8px}#res>p{padding-inline:10px}#find::backdrop,#toc::backdrop,#acc::backdrop{background:var(--bg)}html:has(#find[open],#toc[open],#acc[open]){overflow:hidden}}
 @media(max-width:400px){nav button{padding:0 9px}}
 @media(max-width:350px){nav button{padding:0 5px}#look{width:36px}}
-@media(max-width:480px){#back:not([hidden])+#where{display:none}header svg{margin-top:2px}nav div{padding-inline:6px}:root{--base:clamp(15px,4.15vw,17px)}main{padding-inline:18px}.c{letter-spacing:-.01em}:is([data-size="23"],[data-size="27"]) .c i{display:none}:is([data-size="23"],[data-size="27"]) .c.kept::before{right:4px}}
+@media(max-width:480px){#back:not([hidden])+#where{display:none}header svg{margin-top:2px}nav div{padding-inline:6px}:root{--base:clamp(15px,4.15vw,17px)}main{padding-inline:18px}.c{letter-spacing:-.01em}[data-big] .c i{display:none}[data-big] .c.kept::before{right:4px}}
 @media(min-width:960px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,var(--col)) 420px;justify-content:center}#panel{position:sticky;top:72px;margin-top:40px;inset-block-end:auto;align-self:start;max-height:calc(100vh - 96px);border:0;box-shadow:none;border-radius:3px}}
 /* wide enough for the notes to sit beside the centred poem, so nothing moves when they open */
 @media(min-width:1440px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,1fr) var(--col) minmax(0,1fr)}#poem{grid-column:2}main:not(:has(#panel:not([hidden]))) #poem{grid-column:1}#panel{grid-column:3;width:min(100%,420px)}}
@@ -99,6 +104,8 @@ dialog::backdrop{background:#1a1a1699}
 /* waiting */
 .spin{width:26px;height:26px;margin:72px auto;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 #load{text-align:center}#accIn>.spin{margin:120px auto 140px}.note .spin{width:20px;height:20px;margin:0 auto}
+@media(max-width:959px){#set{width:100%;max-width:none;margin:auto 0 0;border-width:1px 0 0;border-radius:14px 14px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:480px) and (max-width:959px){#set{padding-inline:calc(50% - 170px)}}
 </style><script>
 // Google Analytics, only on the live site, with advertising features off.
 if(location.hostname=='duc-ph.github.io'){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-TDRTW15WY2',{allow_google_signals:false,allow_ad_personalization_signals:false});
@@ -118,19 +125,19 @@ const s=document.createElement('script');s.async=true;s.src='https://www.googlet
 <g fill="none" stroke="var(--wash)" stroke-linecap="round" stroke-width="1.5" filter="url(#br)"><path stroke-opacity=".3" d="M170 176h130M400 172h210M250 187h90M500 184h110"/></g>
 <path fill="var(--wash)" d="M282 169q17 7 37 0-5 7-11 7h-17q-6 0-9-7zM299 169l1-16 1 16z"/></svg>
 </header>
-<nav><div><a id="home" class="ico" href="./" aria-label="Back to the poem" title="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></svg></a><button id="bToc" class="ico" aria-label="Contents" title="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="bFind" class="ico" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button id="bSet" class="ico" aria-label="Text size" title="Text size">Aa</button><a id="bSaved" class="ico" href="./?saved" aria-label="Saved lines" title="Saved lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/></svg></a><button id="back" hidden></button><span id="where"></span><button id="bAcc" class="ico" data-acc aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
+<nav><div><a id="home" class="ico" href="./" aria-label="Back to the poem" title="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></svg></a><button id="bToc" class="ico" aria-label="Contents" title="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="bFind" class="ico" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button id="bSet" class="ico" aria-label="Display" title="Display">Aa</button><a id="bSaved" class="ico" href="./?saved" aria-label="Saved" title="Saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/></svg></a><button id="back" hidden></button><span id="where"></span><button id="bAcc" class="ico" data-acc aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
 <main><article id="poem" lang="vi"><div id="load"><div class="spin" role="status" aria-label="Loading"></div></div></article>
 <aside id="panel" aria-live="polite" hidden></aside></main>
 
 <dialog id="toc" aria-label="Contents"><div class="top"><strong>Contents</strong><button data-x class="ico" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="tocIn"></div></dialog>
 <dialog id="find" aria-label="Search"><div class="top"><div class="field"><input id="q" type="search" placeholder="Search..." aria-label="Search the poem"><button id="clear" type="button" aria-label="Clear" title="Clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m9 9 6 6M15 9l-6 6" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><button data-x class="ico" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="res"></div></dialog>
-<dialog id="set" aria-label="Text size"><div class="top"><strong>Text size</strong><button data-x class="ico" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in"><div class="set" id="sSize"></div></div></dialog>
+<dialog id="set" aria-label="Display"><div class="size"><button id="less" aria-label="Smaller text">−</button><output id="pct"></output><button id="plus" aria-label="Larger text">+</button><button data-x class="ico" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="looks" role="group" aria-label="Color theme"></div></dialog>
 <dialog id="acc" aria-labelledby="accT"><div class="top"><button data-x class="ico" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="accIn"><div class="spin" role="status" aria-label="Loading"></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('kieu.'+k));localStorage.setItem('kieu.'+k,JSON.stringify(v))}catch{return null}};
-let secs=[],byLine={},order=[],sel=null,size=store('size')||0,look=store('look')=='dark'?'dark':'light',back=0,held=false,away=0;
+let secs=[],byLine={},order=[],sel=null,back=0,held=false,away=0;
 const wide=matchMedia('(min-width:960px)');
 // Search ignores case, punctuation and any marks left out of the query. A mark that is typed must match:
 // "a" finds a, à, ă, ầ...; "â" finds â with any tone; "ầ" finds only ầ.
@@ -141,11 +148,23 @@ const fold=s=>s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').t
 const finder=q=>new RegExp([...q].map(c=>LETTER[c]?`[${LETTER[c]}]`:c).join(''));
 const root=document.documentElement;
 
-function applySize(){root.dataset.size=size;root.style.setProperty('--scale',{17:.9,23:1.2,27:1.4}[size]||1)}
-function opts(id,list,cur,fn){$(id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v==cur}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);settings()}}}
-function setLook(v){look=v;store('look',v);root.dataset.look=v;const t=v=='dark'?'Switch to light':'Switch to dark';$('look').title=t;$('look').setAttribute('aria-label',t)}
-function settings(){
-  opts('sSize',[[17,'Small'],[0,'Medium'],[23,'Large'],[27,'Extra large']],size,v=>{size=+v;store('size',size);applySize()});
+// Text size in steps, and colour themes. The first two themes are the defaults of the sun/moon switch.
+const STEPS=[.8,.9,1,1.1,1.2,1.3,1.4,1.5,1.6],LOOKS={light:['Paper','#f7f3ea','#292a25'],white:['White','#ffffff','#222322'],sage:['Sage','#e4ebdd','#232a22'],dark:['Dark','#1d1c17','#e9e3d5',1],black:['Black','#000000','#d8d4ca',1]};
+let size={17:.9,0:1,23:1.2,27:1.4}[store('size')??0]||store('size'),look=LOOKS[store('look')]?store('look'):'light'; // 17-27: sizes stored by older versions
+if(!STEPS.includes(size))size=1;
+function applySize(){
+  // the couplet being read stays where it is on the screen; the browser's own correction would add to ours
+  root.style.overflowAnchor='none';
+  const e=scrollY>300&&$('c'+(+sel?.slice(1)||cur)),y=e&&e.getBoundingClientRect().top;
+  root.style.setProperty('--scale',size);root.toggleAttribute('data-big',size>1.1);$('pct').textContent=Math.round(size*100)+'%';$('less').disabled=size==STEPS[0];$('plus').disabled=size==STEPS.at(-1);
+  if(e)scrollBy(0,e.getBoundingClientRect().top-y);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.style.overflowAnchor=''));
+}
+function step(d){size=STEPS[STEPS.indexOf(size)+d]||size;store('size',size);applySize()}
+function setLook(v){
+  look=v;store('look',v);const dark=!!LOOKS[v][3];store(dark?'night':'day',v);root.dataset.look=v;root.toggleAttribute('data-dark',dark);
+  const t=dark?'Switch to light':'Switch to dark';$('look').title=t;$('look').setAttribute('aria-label',t);
+  $('looks').innerHTML=Object.entries(LOOKS).map(([k,[name,bg,ink]])=>`<button data-look="${k}" aria-pressed="${k==v}" aria-label="${name}" title="${name}" style="background:${bg};color:${ink}">A</button>`).join('');
 }
 const para=v=>`<p lang="vi">${esc(v)}</p>`;
 function render(){
@@ -164,7 +183,7 @@ function show(id,quiet){ // id: 'c12' couplet, or 's9' summary of the passage st
   p.innerHTML=`<div class="bar"><b>${isC?`Lines ${n}–${n+1}`:`Summary, lines ${s.s}–${s.e}`}</b><button data-go="${list[i-1]||''}" ${i?'':'disabled'} aria-label="Previous">←</button><button data-go="${list[i+1]||''}" ${i<list.length-1?'':'disabled'} aria-label="Next">→</button>${isC?`<button data-copy="${n}" aria-label="Copy" title="Copy">${ICON.copy}</button>`+keepButton(n):''}<button data-shut aria-label="Close" title="Close">${ICON.close}</button></div><div id="say" role="status"></div>`
   +(isC?`${para(c.v)}`
     +(c.g.length?`<dl>${c.g.map(g=>`<div><dt lang="vi">${esc(g[0])}</dt><dd lang="vi">${esc(g[1])}</dd></div>`).join('')}</dl>`:'')
-    +`<p style="margin-top:14px"><button data-go="s${s.s}" style="padding:0 10px;margin-left:-10px;color:var(--red);text-align:left">Passage summary</button></p>`
+    +`<p style="margin-top:14px"><button data-go="s${s.s}" style="padding:0 10px;margin-left:-10px;color:var(--red);text-align:left" lang="vi">Tóm tắt đoạn này</button></p>`
    :para(s.sv));
   if(!same)p.classList.remove('tall');p.hidden=false;if(!same)p.scrollTop=0;more();
   if(!quiet){
@@ -204,7 +223,7 @@ if(/[?&]da-luu\b/.test(location.search))history.replaceState(null,'','?saved'); 
 const savedPage=new URLSearchParams(location.search).has('saved');
 function renderSaved(failed){
   const k=cloud?.ready()?[...cloud.saved].filter(n=>byLine[n]).sort((a,b)=>a-b):null;
-  $('poem').innerHTML='<h2>Saved lines</h2>'+(k?k.length?k.map(n=>`<section class="item"><a class="v" href="./#line-${n}" lang="vi">${verse(byLine[n])}</a><small>Lines ${n}–${n+1}</small><div class="acts"><a class="ico" href="./#line-${n}" aria-label="Read in the poem" title="Read in the poem">${ICON.read}</a><button class="ico" data-copy="${n}" aria-label="Copy" title="Copy">${ICON.copy}</button><button class="ico on" data-keep="${n}" aria-label="Remove" title="Remove">${ICON.save}</button></div><div class="say" role="status"></div></section>`).join(''):'<p class="empty">Nothing saved yet.</p>'
+  $('poem').innerHTML='<h2>Saved</h2>'+(k?k.length?k.map(n=>`<section class="item"><a class="v" href="./#line-${n}" lang="vi">${verse(byLine[n])}</a><small>Lines ${n}–${n+1}</small><div class="acts"><a class="ico" href="./#line-${n}" aria-label="Read in the poem" title="Read in the poem">${ICON.read}</a><button class="ico" data-copy="${n}" aria-label="Copy" title="Copy">${ICON.copy}</button><button class="ico on" data-keep="${n}" aria-label="Remove" title="Remove">${ICON.save}</button></div><div class="say" role="status"></div></section>`).join(''):'<p class="empty">Nothing saved yet.</p>'
     :`<p class="empty">${failed?'Couldn’t connect.':store('user')&&!cloud?.ready()&&!settled?SPIN:'<button data-acc>Sign in</button>'}</p>`);
 }
 let settled=false;
@@ -282,9 +301,10 @@ $('clear').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
 // follow the visible area, which shrinks and moves when the phone keyboard opens
 const vv=window.visualViewport,fit=()=>{const s=root.style;s.setProperty('--vh',vv.height+'px');s.setProperty('--vt',vv.offsetTop+'px')};
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
-$('bSet').onclick=()=>{settings();$('set').showModal()};
+$('bSet').onclick=()=>$('set').showModal();$('less').onclick=()=>step(-1);$('plus').onclick=()=>step(1);
+$('looks').onclick=e=>{const k=e.target.dataset.look;if(k){setLook(k);$('looks').querySelector(`[data-look=${k}]`).focus()}};
 addEventListener('keydown',e=>{if(e.key=='Tab'||e.key.startsWith('Arrow'))root.dataset.keys=''},true);addEventListener('pointerdown',()=>delete root.dataset.keys,true);
-setLook(look);$('look').onclick=()=>setLook(look=='dark'?'light':'dark');applySize();settings();
+setLook(look);$('look').onclick=()=>setLook(LOOKS[look][3]?store('day')||'light':store('night')||'dark');applySize();
 
 function fromHash(){const m=/^#(?:line|cau)-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
 async function start(state){
@@ -293,7 +313,7 @@ async function start(state){
   }catch{$('load').textContent='Couldn’t load the poem.';return}
   for(const s of secs){for(const c of s.c){c.sec=s;c.t=fold(c.a+' '+c.b);c.vt=fold(c.v);byLine[c.n]=c;order.push('c'+c.n)}}
   if(savedPage){
-    root.classList.add('saved');$('poem').lang='en';document.title='Saved lines · Truyện Kiều';document.querySelector('h1').innerHTML='<a href="./">Truyện Kiều</a>';renderSaved();
+    root.classList.add('saved');$('poem').lang='en';document.title='Saved · Truyện Kiều';document.querySelector('h1').innerHTML='<a href="./">Truyện Kiều</a>';renderSaved();
     if(store('user'))loadCloud().then(()=>{settled=true;kept()},()=>renderSaved(true));return;
   }
   render();
