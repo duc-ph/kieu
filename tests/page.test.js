@@ -13,7 +13,8 @@ await Promise.all([['m',390,800,'light'],['w',1200,850,'dark']].map(async([k,w,h
  ok('jump landed',await p.evaluate(()=>{const t=document.querySelector('#c1033').getBoundingClientRect().top;return t>50&&t<300}));
  await p.click('#c1033');await p.waitForTimeout(700);
  ok('couplet not covered',await p.evaluate(()=>{const c=document.querySelector('#c1033').getBoundingClientRect(),q=document.querySelector('#panel').getBoundingClientRect();return innerWidth>960?c.right<=q.left+12:c.bottom<=q.top&&c.top>50}));
- await p.click('[aria-label=Sau]');ok('next',await p.locator('#c1035.on').count()==1);await p.click('[data-shut]');
+ await p.click('[aria-label=Sau]');ok('next',await p.locator('#c1035.on').count()==1);await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__c=t}}}));await p.click('[data-copy]');ok('copies the two lines',await p.evaluate(()=>window.__c)==await p.evaluate(()=>[...document.querySelectorAll('#c1035 span')].map(e=>e.textContent).join('\n'))&&await p.getAttribute('[data-copy]','aria-label')=='Đã chép');
+ await p.evaluate(()=>navigator.clipboard.writeText=async()=>{throw 0});await p.click('[data-copy]');ok('says when copying fails',(await p.textContent('#say')).includes('Chưa chép được'));ok('icon buttons have names',await p.evaluate(()=>[...document.querySelectorAll('.bar button')].every(b=>b.getAttribute('aria-label')&&b.offsetHeight>=44&&b.offsetWidth>=40)));await p.click('[data-shut]');
  await p.click('#bToc');ok('contents open',await p.isVisible('#toc'));await p.waitForTimeout(200);await p.click('#toc [data-x]');
  await p.click('#bSet');await p.click('#sSize [data-v="23"]');await p.click('#sSize [data-v="0"]');await p.click('#set [data-x]');ok('only verse on the page',await p.evaluate(()=>[...document.querySelector('#poem').children].every(e=>e.matches('.c'))));
  await p.evaluate(()=>document.querySelector('#c5').click());await p.waitForTimeout(500);await p.evaluate(()=>[...document.querySelectorAll('#panel [data-go]')].pop().click());await p.waitForTimeout(500);
@@ -25,6 +26,6 @@ await Promise.all([['m',390,800,'light'],['w',1200,850,'dark']].map(async([k,w,h
  if(k=='m'){await p.evaluate(()=>document.querySelector('#c3253').click());await p.waitForTimeout(1500);const m=()=>p.evaluate(()=>{const q=document.querySelector('#panel').getBoundingClientRect(),c=document.querySelector('.c.on').getBoundingClientRect();return[q.height/innerHeight,c.top>40&&c.bottom<=q.top]});
   const s=await m();await p.evaluate(()=>{document.querySelector('#panel').scrollTop=30});await p.waitForTimeout(500);const t=await m();ok('box grows from 38% to at most 50%, couplet stays visible '+JSON.stringify([s,t]),s[0]<=.385&&t[0]>s[0]&&t[0]<=.505&&s[1]&&t[1]);await p.click('[data-shut]')}
  ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await p.goto('http://localhost:8123/#cau-3253');await p.reload();await p.waitForSelector('#c1');await p.waitForTimeout(400);ok('link scrolls, nothing opens',await p.isHidden('#panel')&&await p.evaluate(()=>document.querySelector('#c3253').getBoundingClientRect().top<innerHeight));
+ await p.goto('about:blank');await p.goto('http://localhost:8123/#cau-3253');await p.waitForSelector('#c1');await p.waitForTimeout(400);ok('link scrolls, nothing opens',await p.isHidden('#panel')&&await p.evaluate(()=>document.querySelector('#c3253').getBoundingClientRect().top<innerHeight));
  ok('no page errors '+er,!er.length)}));
 await b.close();srv.close()})();

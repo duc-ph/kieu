@@ -53,7 +53,7 @@ main{margin:auto;padding:0 20px 58vh;display:grid;grid-template-columns:minmax(0
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
 @media(max-width:959px){dl{margin-top:14px;padding-top:12px}dl div{padding-bottom:9px}}
 .bar{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;margin:0 -12px;padding-top:6px;z-index:1;font:14px var(--sans)}
-.bar b{flex:1;padding-left:12px;font-weight:500;color:var(--soft)}.bar button{padding:0 10px}
+.bar b{flex:1;padding-left:12px;font-weight:500;color:var(--soft)}.bar button{width:42px;padding:0;display:grid;place-items:center;flex:none}.bar svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bar [aria-pressed=true]{color:var(--red)}.bar [aria-pressed=true] svg{fill:currentColor}#say{color:var(--red);font:14px/1.5 var(--sans);margin:0}#say:empty{display:none}@media(max-width:350px){.bar button{width:36px}.bar b{font-size:13px;white-space:nowrap;letter-spacing:-.02em}}
 #panel p{margin:0;font-size:15.5px;line-height:1.7}#panel h4{margin:0;font:500 14px var(--sans);color:var(--soft)}
 dl{margin:24px 0 0;border-top:1px solid var(--line);padding-top:16px}dl div{padding:0 0 13px}
 dt{font-size:15px;font-weight:600;color:var(--red)}dd{margin:0;font:14px/1.6 var(--sans)}
@@ -159,7 +159,7 @@ function show(id,quiet){ // id: 'c12' couplet, or 's9' summary of the passage st
   clear();const on=isC?[c]:s.c;for(const x of on)$('c'+x.n).classList.add('on');
   const same=sel==id,inside=!isC&&on.some(x=>sel=='c'+x.n);sel=id;
   const list=isC?order:secs.map(x=>'s'+x.s),i=list.indexOf(id),p=$('panel');
-  p.innerHTML=`<div class="bar"><b>${isC?`Câu ${n}–${n+1}`:`Tóm tắt câu ${s.s}–${s.e}`}</b><button data-go="${list[i-1]||''}" ${i?'':'disabled'} aria-label="Trước">←</button><button data-go="${list[i+1]||''}" ${i<list.length-1?'':'disabled'} aria-label="Sau">→</button>${isC?keepButton(n):''}<button data-shut>Đóng</button></div>`
+  p.innerHTML=`<div class="bar"><b>${isC?`Câu ${n}–${n+1}`:`Tóm tắt câu ${s.s}–${s.e}`}</b><button data-go="${list[i-1]||''}" ${i?'':'disabled'} aria-label="Trước">←</button><button data-go="${list[i+1]||''}" ${i<list.length-1?'':'disabled'} aria-label="Sau">→</button>${isC?`<button data-copy="${n}" aria-label="Chép câu thơ" title="Chép câu thơ">${ICON.copy}</button>`+keepButton(n):''}<button data-shut aria-label="Đóng" title="Đóng">${ICON.close}</button></div><div id="say" role="status"></div>`
   +(isC?`<div id="memoRow">${memoRow(n)}</div>${para(c.v)}`
     +(c.g.length?`<dl>${c.g.map(g=>`<div><dt lang="vi">${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl>`:'')
     +`<p style="margin-top:14px"><button data-go="s${s.s}" style="padding:0 10px;margin-left:-10px;color:var(--red);text-align:left">Cả đoạn này nói gì?</button></p>`
@@ -173,7 +173,13 @@ function show(id,quiet){ // id: 'c12' couplet, or 's9' summary of the passage st
 }
 // Accounts and saved couplets live in cloud.js, fetched only when needed.
 let cloud=null,loading=null,memo=0;
-const isKept=n=>!!cloud?.saved.has(n),keepButton=n=>`<button data-keep="${n}" aria-pressed="${isKept(n)}">${isKept(n)?'Đã lưu':'Lưu'}</button>`;
+const isKept=n=>!!cloud?.saved.has(n),keepButton=n=>`<button data-keep="${n}" aria-pressed="${isKept(n)}" aria-label="Lưu" title="${isKept(n)?'Bỏ lưu':'Lưu'}">${ICON.save}</button>`;
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,ICON={copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>'),done:svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),save:svg('<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/>'),close:svg('<path d="M6 6l12 12M18 6 6 18"/>')};
+const say=t=>{if($('say')){$('say').textContent=t;more()}};
+async function copy(n,b){
+  try{await navigator.clipboard.writeText(byLine[n].a+'\n'+byLine[n].b)}catch{return say('Chưa chép được.')}
+  say('');b.innerHTML=ICON.done;b.setAttribute('aria-label','Đã chép');setTimeout(()=>{b.innerHTML=ICON.copy;b.setAttribute('aria-label','Chép câu thơ')},1500);
+}
 const verse=c=>`${esc(c.a)}<br>${esc(c.b)}`;
 function memoRow(n){if(!isKept(n))return '';const t=cloud.saved.get(n);return `<button data-memo="${n}" class="memo" ${t?'aria-label="Sửa ghi chú: '+esc(t)+'"':''}>${t?esc(t):'Thêm ghi chú'}</button>`}
 function kept(){
@@ -191,7 +197,7 @@ async function account(n){
 async function keep(n){
   if(!cloud?.ready())return account(n);
   if(cloud.saved.get(n)&&!confirm('Bỏ lưu câu này sẽ xóa cả ghi chú của bạn. Bạn có muốn bỏ lưu không?'))return;
-  try{await(isKept(n)?cloud.remove(n):cloud.save(n,''))}catch{const b=document.querySelector(`[data-keep="${n}"]`);if(b)b.textContent='Chưa lưu được'}
+  try{await(isKept(n)?cloud.remove(n):cloud.save(n,''))}catch{const b=document.querySelector(`[data-keep="${n}"]`);if(b&&savedPage)b.textContent='Chưa lưu được';else say('Chưa lưu được. Hãy kiểm tra mạng rồi thử lại.')}
 }
 // Notes are saved when the box closes, however it is closed.
 function openMemo(n,text=cloud.saved.get(n)||'',msg=''){memo=n;$('memoV').innerHTML=verse(byLine[n]);$('memoIn').querySelector('.note').textContent=msg;$('memoT').value=text;$('memo').showModal();$('memoT').focus()}
@@ -263,10 +269,10 @@ function track(){
   if(!held&&!settling)setAt(n);
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-c],[data-go],[data-shut],[data-j],[data-x],[data-keep],[data-memo],[data-acc]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-c],[data-go],[data-shut],[data-copy],[data-j],[data-x],[data-keep],[data-memo],[data-acc]');if(!t)return;const d=t.dataset;
   if('c'in d){if(String(getSelection()))return;const id='c'+d.c;(wide.matches?sel==id:sel)?shut():show(id)} // box beside the poem: a new verse updates it; box at the bottom: any tap closes it
   else if(d.go)show(d.go);
-  else if(d.keep)keep(+d.keep);else if(d.memo)openMemo(+d.memo);else if('acc'in d){$('toc').close();account()}
+  else if(d.keep)keep(+d.keep);else if(d.copy)copy(+d.copy,t);else if(d.memo)openMemo(+d.memo);else if('acc'in d){$('toc').close();account()}
   else if('shut'in d)shut();else if(d.j)jump(d.j);else if('x'in d)t.closest('dialog').close();
 });
 document.addEventListener('keydown',e=>{

@@ -48,9 +48,9 @@ async function email(b){
   await p.click('[data-a=check]');await p.waitForFunction(()=>/chưa được xác nhận/.test(document.querySelector('.note[role=status]:not(:empty)')?.textContent));ok('waits until it is confirmed',true);
   const c=(await codes(e))[0];ok('the email leads back to the couplet',decodeURIComponent(c.oobLink).includes('#cau-1035'));await fetch(c.oobLink,{redirect:'manual'});
   const y=await p.evaluate(()=>scrollY);await p.click('[data-a=check]');await p.waitForSelector('#c1035.kept');await p.waitForFunction(()=>!document.querySelector('#acc').open);
-  ok('back at the same place, couplet saved',await p.evaluate(()=>scrollY)==y&&await p.locator('#c1035.on').count()==1&&(await p.textContent('[data-keep]'))=='Đã lưu');
+  ok('back at the same place, couplet saved',await p.evaluate(()=>scrollY)==y&&await p.locator('#c1035.on').count()==1&&await p.getAttribute('[data-keep]','aria-pressed')=='true');
   await p.click('#memoRow [data-memo]');await p.fill('#memoT','Tả cảnh <b>ngụ tình</b>\nđọc lại');await shot(p,'memo');await p.click('#memo [data-x]');await p.waitForFunction(()=>document.querySelector('#memoRow').textContent.includes('<b>ngụ tình</b>'));ok('note saved and shown as plain text',await p.locator('#memoRow b').count()==0);await shot(p,'kept');
-  await tap(p,'[aria-label=Sau]');await p.click('[data-keep]');await p.waitForSelector('#c1037.kept');ok('next save needs no sign-in',!await p.evaluate(()=>document.querySelector('#acc').open));
+  await tap(p,'[aria-label=Sau]');await x.route('**/*:commit*',r=>r.abort());await p.click('[data-keep]');await p.waitForFunction(()=>/Chưa lưu được/.test(document.querySelector('#say').textContent),null,{timeout:25000});ok('a failed save says so',await p.getAttribute('[data-keep]','aria-pressed')=='false');await x.unroute('**/*:commit*');await p.click('[data-keep]');await p.waitForSelector('#c1037.kept');ok('next save needs no sign-in',!await p.evaluate(()=>document.querySelector('#acc').open));
   await tap(p,'#bToc');await shot(p,'toc');await p.click('#mine a');await p.waitForSelector('.item');await shot(p,'saved');
   ok('saved page lists both, with the note',await p.locator('.item').count()==2&&(await p.textContent('.item .memo')).includes('đọc lại'));
   ok('saved page fits the phone',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -83,6 +83,6 @@ async function google(b){
   await p.reload();await p.waitForSelector('#c3.kept');ok('still signed in after a reload',true);
   await tap(p,'#bToc');await p.click('[data-acc]');await p.click('[data-a=out]');await p.waitForSelector('#accIn form');ok('sign out clears the marks',await p.locator('.kept').count()==0);
   // closing the dialog drops the wish to save
-  await p.click('#acc [data-x]');await tap(p,'#c5');await p.click('[data-keep]');await p.waitForSelector('#accIn form');await p.click('#acc [data-x]');ok('closing cancels the save',await p.evaluate(()=>!localStorage['kieu.want']));
+  await p.click('#acc [data-x]');await tap(p,'#c5');await p.click('[data-keep]');await p.waitForSelector('#accIn form');await p.click('#acc [data-x]');await p.waitForFunction(()=>!localStorage['kieu.want'],null,{timeout:2000}).catch(()=>{});ok('closing cancels the save',await p.evaluate(()=>!localStorage['kieu.want']));
 }
 (async()=>{const b=await chromium.launch({args:['--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests']});const r=await Promise.allSettled([rules(),email(b),google(b)]);for(const e of r)if(e.reason)ok('stopped: '+e.reason.message.slice(0,400),0);await b.close()})()
