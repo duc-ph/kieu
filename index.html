@@ -70,14 +70,10 @@ dialog::backdrop{background:#1a1a1699}
 .hint{color:var(--soft);font:15px/1.6 var(--sans)}
 .c.kept::before{content:"";position:absolute;right:46px;top:10px;width:9px;height:14px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
 #clear{position:absolute;right:0;top:0;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}#clear svg{width:20px}.field{position:relative;flex:1}#q{padding-right:44px}#q::-webkit-search-cancel-button{display:none}
-#toc .top{flex-wrap:wrap;row-gap:0;padding-bottom:2px}#mine{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 18px;font-family:var(--sans);font-size:15px}#mine>*,.links button,.links a,#memoRow button,#memoRow a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--red);padding:0 10px;margin-left:-10px;font:15px var(--sans)}
-#memoRow{display:flex;flex-wrap:wrap;gap:0 14px;margin:-4px 0 4px}#memoRow .memo{flex:1 0 100%;height:auto;text-align:left;justify-content:start}#memoRow .memo[aria-label]{color:var(--ink);background:var(--bg);margin:4px 0 8px;padding:8px 12px;line-height:1.5}
-.memo{white-space:pre-wrap;overflow-wrap:anywhere}
-#memoIn{display:flex;flex-direction:column;gap:12px}#memoIn p{margin:6px 0 0;text-align:center}#memoIn .note{margin:0;color:var(--red);font:14px var(--sans)}#memoIn .note:empty{display:none}
-textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans);color:inherit;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:var(--bg)}textarea:focus-visible{outline:none;border-color:var(--red)}
+#toc .top{flex-wrap:wrap;row-gap:0;padding-bottom:2px}#mine{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 18px;font-family:var(--sans);font-size:15px}#mine>*,.links button,.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--red);padding:0 10px;margin-left:-10px;font:15px var(--sans)}
 /* the page of saved couplets, ?da-luu */
 .saved header{padding:18px 16px}.saved header svg,.saved header .title p,.saved nav :is(#bToc,#bFind,#bSaved){display:none}.saved nav :is(#home,#bAcc){display:grid}.saved nav #home{margin-right:auto}.saved h1{font-size:36px}.saved h1 a{color:inherit;text-decoration:none}
-.saved #poem h2{font:600 calc(var(--fs)*1.15)/1.4 var(--serif);text-align:center;margin:0 0 20px}.saved .item{padding:26px 0;border-top:1px solid var(--line);text-align:center}.item .v{display:block;color:inherit;text-decoration:none;font-size:var(--fs);line-height:1.8;text-wrap:balance}.item small{font:14px var(--sans);color:var(--soft)}.acts{display:flex;justify-content:center;gap:4px;margin-top:6px}.acts .on{color:var(--red)}.acts .on svg{fill:currentColor}.item .memo{margin:12px auto 0;max-width:34em;padding:10px 14px;background:var(--tint);border-radius:4px;text-align:left;font:15px/1.6 var(--sans)}.saved .empty{text-align:center;font:15px/1.7 var(--sans);color:var(--soft)}.saved .empty button{color:var(--red)}
+.saved #poem h2{font:600 calc(var(--fs)*1.15)/1.4 var(--serif);text-align:center;margin:0 0 20px}.saved .item{padding:26px 0;border-top:1px solid var(--line);text-align:center}.item .v{display:block;color:inherit;text-decoration:none;font-size:var(--fs);line-height:1.8;text-wrap:balance}.item small{font:14px var(--sans);color:var(--soft)}.acts{display:flex;justify-content:center;gap:4px;margin-top:6px}.acts .on{color:var(--red)}.acts .on svg{fill:currentColor}.saved .empty{text-align:center;font:15px/1.7 var(--sans);color:var(--soft)}.saved .empty button{color:var(--red)}
 #acc{width:min(440px,calc(100vw - 24px));border-radius:14px}#acc .top{border:0;justify-content:flex-end;padding-bottom:0}
 #accIn{font:15px/1.6 var(--sans);padding:0 32px 32px}#accIn h2{font:600 24px/1.3 var(--sans);margin:0 0 20px}#accIn p{margin:12px 0}
 #accIn label{display:block;margin:0 0 16px;font-weight:600}#accIn input{display:block;margin-top:4px;min-height:48px;border-color:var(--line);border-radius:8px;font-weight:400}#accIn input:focus-visible{outline:none;border-color:var(--red)}
@@ -88,8 +84,8 @@ textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans
 #q{appearance:none;-webkit-appearance:none}#q:focus-visible{outline:none;border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 #res>p{margin:14px 0 4px}
 /* phones: search and contents fill the visible area (above the keyboard, between browser bars); only the list scrolls */
-@media(max-width:700px),(max-height:500px){#find[open],#toc[open],#acc[open],#memo[open]{position:fixed;inset:var(--vt,0px) 0 auto;margin:0;width:100%;max-width:none;height:var(--vh,100dvh);max-height:none;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
-#find .top,#toc .top,#acc .top,#memo .top{flex:none}#res,#tocIn,#accIn,#memoIn{flex:1;overflow-y:auto;overscroll-behavior:contain}#res{padding-inline:8px}#res>p{padding-inline:10px}#find::backdrop,#toc::backdrop,#acc::backdrop,#memo::backdrop{background:var(--bg)}html:has(#find[open],#toc[open],#acc[open],#memo[open]){overflow:hidden}}
+@media(max-width:700px),(max-height:500px){#find[open],#toc[open],#acc[open]{position:fixed;inset:var(--vt,0px) 0 auto;margin:0;width:100%;max-width:none;height:var(--vh,100dvh);max-height:none;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+#find .top,#toc .top,#acc .top{flex:none}#res,#tocIn,#accIn{flex:1;overflow-y:auto;overscroll-behavior:contain}#res{padding-inline:8px}#res>p{padding-inline:10px}#find::backdrop,#toc::backdrop,#acc::backdrop{background:var(--bg)}html:has(#find[open],#toc[open],#acc[open]){overflow:hidden}}
 @media(max-width:400px){nav button{padding:0 9px}}
 @media(max-width:350px){nav button{padding:0 5px}#look{width:36px}}
 @media(max-width:480px){#back:not([hidden])+#where{display:none}header svg{margin-top:2px}nav div{padding-inline:6px}:root{--base:clamp(15px,4.15vw,17px)}main{padding-inline:18px}.c{letter-spacing:-.01em}:is([data-size="23"],[data-size="27"]) .c i{display:none}:is([data-size="23"],[data-size="27"]) .c.kept::before{right:4px}}
@@ -99,6 +95,9 @@ textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans
 @media(max-width:385px){nav .ico,nav #look{width:40px}nav #back{padding:0 6px}}
 /* smallest phones: room for five icons and the resume button */
 @media(max-width:359px){nav .ico,nav #look{width:36px}nav #back{padding:0 4px;font-size:13px}}
+/* waiting */
+.spin{width:26px;height:26px;margin:72px auto;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+#load{text-align:center}#accIn>.spin{margin:120px auto 140px}.note .spin{width:20px;height:20px;margin:0 auto}
 </style><script>
 // Google Analytics, only on the live site, with advertising features off.
 if(location.hostname=='duc-ph.github.io'){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-TDRTW15WY2',{allow_google_signals:false,allow_ad_personalization_signals:false});
@@ -119,14 +118,13 @@ const s=document.createElement('script');s.async=true;s.src='https://www.googlet
 <path fill="var(--wash)" d="M282 169q17 7 37 0-5 7-11 7h-17q-6 0-9-7zM299 169l1-16 1 16z"/></svg>
 </header>
 <nav><div><a id="home" class="ico" href="./" aria-label="Về truyện" title="Về truyện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></svg></a><button id="bToc" class="ico" aria-label="Mục lục" title="Mục lục"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="bFind" class="ico" aria-label="Tìm" title="Tìm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button id="bSet" class="ico" aria-label="Cỡ chữ" title="Cỡ chữ">Aa</button><a id="bSaved" class="ico" href="./?da-luu" aria-label="Những câu đã lưu" title="Những câu đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/></svg></a><button id="back" hidden></button><span id="where"></span><button id="bAcc" class="ico" data-acc aria-label="Tài khoản" title="Tài khoản"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
-<main><article id="poem" lang="vi"><p id="load">Đang tải truyện…</p></article>
+<main><article id="poem" lang="vi"><div id="load"><div class="spin" role="status" aria-label="Đang tải"></div></div></article>
 <aside id="panel" aria-live="polite" hidden></aside></main>
 
 <dialog id="toc" aria-label="Mục lục"><div class="top"><strong>Mục lục</strong><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="mine"></div></div><div class="in" id="tocIn"></div></dialog>
 <dialog id="find" aria-label="Tìm"><div class="top"><div class="field"><input id="q" type="search" placeholder="Một từ, hoặc số câu" aria-label="Tìm trong truyện"><button id="clear" type="button" aria-label="Xóa chữ đã gõ" title="Xóa chữ đã gõ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m9 9 6 6M15 9l-6 6" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="res"></div></dialog>
 <dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in"><div class="set" id="sSize"></div></div></dialog>
-<dialog id="memo" aria-label="Ghi chú"><div class="top"><strong>Ghi chú</strong><button data-x>Xong</button></div><div class="in" id="memoIn"><p id="memoV" lang="vi"></p><p class="note" role="status"></p><textarea id="memoT" maxlength="2000" aria-label="Ghi chú" placeholder="Viết điều bạn muốn nhớ về câu này"></textarea></div></dialog>
-<dialog id="acc" aria-labelledby="accT"><div class="top"><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="accIn"><p>Đang tải…</p></div></dialog>
+<dialog id="acc" aria-labelledby="accT"><div class="top"><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="accIn"><div class="spin" role="status" aria-label="Đang tải"></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -163,7 +161,7 @@ function show(id,quiet){ // id: 'c12' couplet, or 's9' summary of the passage st
   const same=sel==id,inside=!isC&&on.some(x=>sel=='c'+x.n);sel=id;
   const list=isC?order:secs.map(x=>'s'+x.s),i=list.indexOf(id),p=$('panel');
   p.innerHTML=`<div class="bar"><b>${isC?`Câu ${n}–${n+1}`:`Tóm tắt câu ${s.s}–${s.e}`}</b><button data-go="${list[i-1]||''}" ${i?'':'disabled'} aria-label="Trước">←</button><button data-go="${list[i+1]||''}" ${i<list.length-1?'':'disabled'} aria-label="Sau">→</button>${isC?`<button data-copy="${n}" aria-label="Chép câu thơ" title="Chép câu thơ">${ICON.copy}</button>`+keepButton(n):''}<button data-shut aria-label="Đóng" title="Đóng">${ICON.close}</button></div><div id="say" role="status"></div>`
-  +(isC?`<div id="memoRow">${memoRow(n)}</div>${para(c.v)}`
+  +(isC?`${para(c.v)}`
     +(c.g.length?`<dl>${c.g.map(g=>`<div><dt lang="vi">${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl>`:'')
     +`<p style="margin-top:14px"><button data-go="s${s.s}" style="padding:0 10px;margin-left:-10px;color:var(--red);text-align:left">Cả đoạn này nói gì?</button></p>`
    :para(s.sv));
@@ -175,9 +173,10 @@ function show(id,quiet){ // id: 'c12' couplet, or 's9' summary of the passage st
   }
 }
 // Accounts and saved couplets live in cloud.js, fetched only when needed.
-let cloud=null,loading=null,memo=0;
+const SPIN='<div class="spin" role="status" aria-label="Đang tải"></div>';
+let cloud=null,loading=null;
 const isKept=n=>!!cloud?.saved.has(n),keepButton=n=>`<button data-keep="${n}" aria-pressed="${isKept(n)}" aria-label="Lưu" title="${isKept(n)?'Bỏ lưu':'Lưu'}">${ICON.save}</button>`;
-const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,ICON={copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>'),done:svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),save:svg('<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/>'),close:svg('<path d="M6 6l12 12M18 6 6 18"/>'),read:svg('<path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2zM12 6.5v14"/>'),note:svg('<path d="m4 20 1-4.5L16 4.5a1.8 1.8 0 0 1 2.6 0l.9.9a1.8 1.8 0 0 1 0 2.6L8.5 19z"/>')};
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,ICON={copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>'),done:svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),save:svg('<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/>'),close:svg('<path d="M6 6l12 12M18 6 6 18"/>'),read:svg('<path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2zM12 6.5v14"/>')};
 // messages appear in the explanation box, or under the couplet on the saved page
 const say=(t,b)=>{const e=b?.closest('.item')?.querySelector('.say')||$('say');if(e){e.textContent=t;more()}};
 async function copy(n,b){
@@ -185,38 +184,31 @@ async function copy(n,b){
   say('',b);b.innerHTML=ICON.done;b.setAttribute('aria-label','Đã chép');setTimeout(()=>{b.innerHTML=ICON.copy;b.setAttribute('aria-label','Chép câu thơ')},1500);
 }
 const verse=c=>`${esc(c.a)}<br>${esc(c.b)}`;
-function memoRow(n){if(!isKept(n))return '';const t=cloud.saved.get(n);return `<button data-memo="${n}" class="memo" ${t?'aria-label="Sửa ghi chú: '+esc(t)+'"':''}>${t?esc(t):'Thêm ghi chú'}</button>`}
 function kept(){
   if(savedPage)return renderSaved();
-  document.querySelectorAll('#poem .kept').forEach(e=>e.classList.remove('kept'));for(const n of cloud?.saved.keys()||[])$('c'+n)?.classList.add('kept');
-  const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n);$('memoRow').innerHTML=memoRow(n);more()}
+  document.querySelectorAll('#poem .kept').forEach(e=>e.classList.remove('kept'));for(const n of cloud?.saved||[])$('c'+n)?.classList.add('kept');
+  const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n)}
   $('mine').innerHTML=mine();
 }
-function loadCloud(){return loading||=import('./cloud.js?v=fa5f2a60').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
+function loadCloud(){return loading||=import('./cloud.js?v=b5caefca').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
 async function account(n){
   const waiting=!cloud?.ready();
-  if(waiting){$('accIn').innerHTML='<p>Đang tải…</p>';$('acc').showModal()}
-  try{const m=await loadCloud();if(waiting&&!$('acc').open)return;if(n&&m.ready()){$('acc').close();if(!m.saved.has(n))await m.save(n,'')}else m.open(n)}catch{$('accIn').innerHTML='<p>Chưa kết nối được. Hãy kiểm tra mạng rồi thử lại.</p>'}
+  if(waiting){$('accIn').innerHTML=SPIN;$('acc').showModal()}
+  try{const m=await loadCloud();if(waiting&&!$('acc').open)return;if(n&&m.ready()){$('acc').close();if(!m.saved.has(n))await m.save(n)}else m.open(n)}catch{$('accIn').innerHTML='<p>Chưa kết nối được. Hãy kiểm tra mạng rồi thử lại.</p>'}
 }
 async function keep(n){
   if(!cloud?.ready())return account(n);
-  if(cloud.saved.get(n)&&!confirm('Bỏ lưu câu này sẽ xóa cả ghi chú của bạn. Bạn có muốn bỏ lưu không?'))return;
-  try{await(isKept(n)?cloud.remove(n):cloud.save(n,''))}catch{const b=document.querySelector(`[data-keep="${n}"]`);say('Chưa lưu được. Hãy kiểm tra mạng rồi thử lại.',b)}
+  try{await(isKept(n)?cloud.remove(n):cloud.save(n))}catch{const b=document.querySelector(`[data-keep="${n}"]`);say('Chưa lưu được. Hãy kiểm tra mạng rồi thử lại.',b)}
 }
-// Notes are saved when the box closes, however it is closed.
-function openMemo(n,text=cloud.saved.get(n)||'',msg=''){memo=n;$('memoV').innerHTML=verse(byLine[n]);$('memoIn').querySelector('.note').textContent=msg;$('memoT').value=text;$('memo').showModal();$('memoT').focus()}
-async function saveMemo(){const n=memo,t=$('memoT').value.trim();if(!n||!cloud?.ready()||t==(cloud.saved.get(n)||''))return;try{await cloud.save(n,t)}catch{if($('memo').open)$('memoIn').querySelector('.note').textContent='Chưa lưu được.';else openMemo(n,t,'Chưa lưu được. Hãy kiểm tra mạng rồi chọn Xong lần nữa.')}}
-$('memo').addEventListener('close',()=>{saveMemo();memo=0});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&memo)saveMemo()});
 function mine(){
   if(cloud?.ready())return `<a href="./?da-luu">Những câu đã lưu (${cloud.saved.size})</a><button data-acc>Tài khoản</button>`;
   return `<button data-acc>${store('user')?'Tài khoản':'Đăng nhập để lưu câu thơ'}</button>`;
 }
 const savedPage=new URLSearchParams(location.search).has('da-luu');
 function renderSaved(failed){
-  const k=cloud?.ready()?[...cloud.saved].filter(([n])=>byLine[n]).sort((a,b)=>a[0]-b[0]):null;
-  $('poem').innerHTML='<h2>Những câu đã lưu</h2>'+(k?k.length?k.map(([n,t])=>`<section class="item"><a class="v" href="./#cau-${n}" lang="vi">${verse(byLine[n])}</a><small>Câu ${n}–${n+1}</small>${t?`<div class="memo">${esc(t)}</div>`:''}<div class="acts"><a class="ico" href="./#cau-${n}" aria-label="Đọc trong truyện" title="Đọc trong truyện">${ICON.read}</a><button class="ico" data-copy="${n}" aria-label="Chép câu thơ" title="Chép câu thơ">${ICON.copy}</button><button class="ico" data-memo="${n}" aria-label="${t?'Sửa ghi chú':'Thêm ghi chú'}" title="${t?'Sửa ghi chú':'Thêm ghi chú'}">${ICON.note}</button><button class="ico on" data-keep="${n}" aria-label="Bỏ lưu" title="Bỏ lưu">${ICON.save}</button></div><div class="say" role="status"></div></section>`).join(''):'<p class="empty">Bạn chưa lưu câu nào.<br>Chạm vào một câu trong truyện, rồi chọn Lưu.</p>'
-    :`<p class="empty">${failed?'Chưa kết nối được. Hãy kiểm tra mạng rồi tải lại trang.':store('user')&&!cloud?.ready()&&!settled?'Đang tải…':'Đăng nhập để xem những câu đã lưu.<br><button data-acc>Đăng nhập</button>'}</p>`);
+  const k=cloud?.ready()?[...cloud.saved].filter(n=>byLine[n]).sort((a,b)=>a-b):null;
+  $('poem').innerHTML='<h2>Những câu đã lưu</h2>'+(k?k.length?k.map(n=>`<section class="item"><a class="v" href="./#cau-${n}" lang="vi">${verse(byLine[n])}</a><small>Câu ${n}–${n+1}</small><div class="acts"><a class="ico" href="./#cau-${n}" aria-label="Đọc trong truyện" title="Đọc trong truyện">${ICON.read}</a><button class="ico" data-copy="${n}" aria-label="Chép câu thơ" title="Chép câu thơ">${ICON.copy}</button><button class="ico on" data-keep="${n}" aria-label="Bỏ lưu" title="Bỏ lưu">${ICON.save}</button></div><div class="say" role="status"></div></section>`).join(''):'<p class="empty">Chưa lưu câu nào.</p>'
+    :`<p class="empty">${failed?'Chưa kết nối được. Hãy kiểm tra mạng rồi tải lại trang.':store('user')&&!cloud?.ready()&&!settled?SPIN:'Đăng nhập để xem những câu đã lưu.<br><button data-acc>Đăng nhập</button>'}</p>`);
 }
 let settled=false;
 function setAt(n){const t=Date.now();if(store('at')!=n){store('at',n);store('t',t);cloud?.moved(n,t)}}
@@ -272,14 +264,14 @@ function track(){
   if(!held&&!settling)setAt(n);
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-c],[data-go],[data-shut],[data-copy],[data-j],[data-x],[data-keep],[data-memo],[data-acc]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-c],[data-go],[data-shut],[data-copy],[data-j],[data-x],[data-keep],[data-acc]');if(!t)return;const d=t.dataset;
   if('c'in d){if(String(getSelection()))return;const id='c'+d.c;(wide.matches?sel==id:sel)?shut():show(id)} // box beside the poem: a new verse updates it; box at the bottom: any tap closes it
   else if(d.go)show(d.go);
-  else if(d.keep)keep(+d.keep);else if(d.copy)copy(+d.copy,t);else if(d.memo)openMemo(+d.memo);else if('acc'in d){$('toc').close();account()}
+  else if(d.keep)keep(+d.keep);else if(d.copy)copy(+d.copy,t);else if('acc'in d){$('toc').close();account()}
   else if('shut'in d)shut();else if(d.j)jump(d.j);else if('x'in d)t.closest('dialog').close();
 });
 document.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||e.target.matches('input,textarea'))return;
+  if(document.querySelector('dialog[open]')||e.target.matches('input'))return;
   if((e.key=='Enter'||e.key==' ')&&e.target.matches('.c')){e.preventDefault();show(e.target.id)}
   else if(e.key=='Escape'&&sel)shut();
   else if(sel&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();$('panel').querySelector(`[aria-label=${e.key=='ArrowRight'?'Sau':'Trước'}]`).click()}

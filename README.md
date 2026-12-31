@@ -8,7 +8,7 @@ It also has contents by scene, search (with or without accents), text sizes and 
 
 ## Accounts
 
-Reading needs no account. Readers who sign in (Google, or email and password) can save couplets, add notes to them, see them all at `?da-luu`, and continue reading on another device. This uses Firebase Authentication and Firestore, loaded only when someone signs in. The Firebase config in `cloud.js` is public by design; `firestore.rules` is what keeps each reader's data private. After changing that file, paste it into the Firebase console (Firestore Database, Rules) and publish it.
+Reading needs no account. Readers who sign in (Google, or email and password) can save couplets, see them all at `?da-luu`, and continue reading on another device. This uses Firebase Authentication and Firestore, loaded only when someone signs in. The Firebase config in `cloud.js` is public by design; `firestore.rules` is what keeps each reader's data private. After changing that file, paste it into the Firebase console (Firestore Database, Rules) and publish it.
 
 The live site also uses Google Analytics, with advertising features off.
 
@@ -25,13 +25,13 @@ Then open <http://localhost:8000>.
 ## Files
 
 - `index.html`: the whole interface.
-- `cloud.js`: accounts, saved couplets and notes. After changing it, run `tests/check_data.py`, which gives the version to put in `index.html`.
+- `cloud.js`: accounts and saved couplets. After changing it, run `tests/check_data.py`, which gives the version to put in `index.html`.
 - `firestore.rules`: who can read and write what in the database.
 - `kieu.json`: the verse and explanations, one passage per line.
 - `icon.svg`, `icon.png`, `apple-touch-icon.png`: the browser tab and home screen icons.
 - `tests/check_data.py`: checks the data.
 - `tests/page.test.js`, `tests/reading-position.test.js`, `tests/touch.test.js`, `tests/search-keyboard.test.js`, `tests/search.test.js`: check the page at phone and desktop sizes (need Playwright).
-- `tests/account.test.js`: checks accounts, notes and the database rules against the local Firebase emulators, never the real project. The commands are at the top of the file.
+- `tests/account.test.js`: checks accounts and the database rules against the local Firebase emulators, never the real project. The commands are at the top of the file.
 
 Fields in `kieu.json`:
 

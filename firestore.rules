@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // One document per reader. Only that reader can see, change or delete it.
-    // saved: {couplet line number: note}, at: last line read, atTime: when (ms).
+    // saved: {couplet line number: ''}, at: last line read, atTime: when (ms).
     match /users/{uid} {
       function owner() { return request.auth != null && request.auth.uid == uid; }
       function valid() {

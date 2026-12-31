@@ -8,13 +8,14 @@ import {getFirestore,doc,getDoc,setDoc,deleteDoc,deleteField} from 'https://www.
 const app=initializeApp({apiKey:'AIzaSyBJV-1q169qHhuDj8cQ0R2U6O_zSm908ww',authDomain:'kieu-c9e39.firebaseapp.com',projectId:'kieu-c9e39',storageBucket:'kieu-c9e39.firebasestorage.app',messagingSenderId:'373411044646',appId:'1:373411044646:web:f029ddbca0c1b655f0f5e7'});
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode='vi';
 
-export const saved=new Map(); // couplet line number -> note ('' when there is none)
+export const saved=new Set(); // couplet line numbers
 let page,view='in',note='',busy=false,timer=0,place=null,signed=false;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 export const ready=()=>signed;
 const mine=()=>doc(db,'users',auth.currentUser.uid);
 // The couplet the reader wanted to save before signing in. Kept in storage because
 // confirming an email address may bring them back in a new tab.
+const SPIN='<div class="spin" role="status" aria-label="Đang tải"></div>';
 const want={get(){try{const w=JSON.parse(localStorage.getItem('kieu.want'));return w&&Date.now()-w.t<864e5?w.n:0}catch{return 0}},set(n){localStorage.setItem('kieu.want',JSON.stringify({n,t:Date.now()}))},clear(){localStorage.removeItem('kieu.want')}};
 const ERR={'auth/invalid-credential':'Email hoặc mật khẩu chưa đúng.','auth/wrong-password':'Email hoặc mật khẩu chưa đúng.','auth/user-not-found':'Email hoặc mật khẩu chưa đúng.','auth/invalid-email':'Email này chưa đúng.','auth/email-already-in-use':'Email này đã có tài khoản. Hãy đăng nhập.','auth/weak-password':'Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự.','auth/password-does-not-meet-requirements':'Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự.','auth/too-many-requests':'Thử quá nhiều lần. Hãy đợi một lát.','auth/network-request-failed':'Không có kết nối mạng.','auth/popup-blocked':'Trình duyệt đã chặn cửa sổ Google. Hãy cho phép, hoặc dùng email.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':''};
 
@@ -32,23 +33,23 @@ async function arrive(u){
       // a token issued before the email was confirmed still says "not confirmed"
       if(!(await u.getIdTokenResult()).claims.email_verified)await u.getIdToken(true);
       const d=(await getDoc(mine())).data()||{},l=page.local();
-      for(const [n,t] of Object.entries(d.saved||{}))saved.set(+n,t);
+      for(const n of Object.keys(d.saved||{}))saved.add(+n);
       signed=true;note='';
       // a newer place from another device wins, even if this page has already moved a little
       if(d.at&&d.atTime>l.t0){if(d.at!=l.at)page.resume(d.at)}else if(l.at>1&&l.at!=d.at)moved(l.at,l.t);
-      const n=want.get();if(n){if(!saved.has(n))await save(n,'');want.clear();$('acc').close();page.back(n)}
+      const n=want.get();if(n){if(!saved.has(n))await save(n);want.clear();$('acc').close();page.back(n)}
     }catch(e){note='Chưa kết nối được với những câu đã lưu. Hãy tải lại trang.'}
     view='me';
   }else view=u?'verify':'in';
   draw();page.changed();
 }
-export async function save(n,text){
-  const had=saved.has(n),old=saved.get(n);saved.set(n,text);page.changed();
-  try{await setDoc(mine(),{saved:{[n]:text}},{merge:true})}catch(e){had?saved.set(n,old):saved.delete(n);page.changed();throw e}
+export async function save(n){
+  saved.add(n);page.changed();
+  try{await setDoc(mine(),{saved:{[n]:''}},{merge:true})}catch(e){saved.delete(n);page.changed();throw e}
 }
 export async function remove(n){
-  const old=saved.get(n);saved.delete(n);page.changed();
-  try{await setDoc(mine(),{saved:{[n]:deleteField()}},{merge:true})}catch(e){saved.set(n,old);page.changed();throw e}
+  saved.delete(n);page.changed();
+  try{await setDoc(mine(),{saved:{[n]:deleteField()}},{merge:true})}catch(e){saved.add(n);page.changed();throw e}
 }
 // The reading position is sent at most every 20 seconds, and when the page is left.
 export function moved(at,t){place={at,atTime:t};timer||=setTimeout(send,20000)}
@@ -70,16 +71,16 @@ function draw(){
     in:['Đăng nhập',()=>`${form('in','Đăng nhập')}<p class="links">${b('up','Tạo tài khoản')}${b('reset','Quên mật khẩu')}</p>`],
     up:['Tạo tài khoản',()=>`${form('up','Tạo tài khoản',1)}<p class="links">${b('in','Đã có tài khoản')}</p>`],
     verify:['Xác nhận email',()=>`<p>Hãy mở thư gửi tới <b>${esc(u?.email)}</b> và chạm vào đường dẫn.</p><p class="small">Không thấy? Hãy xem mục thư rác.</p>${say}${b('check','Tôi đã xác nhận','main')}<p class="links">${b('again','Gửi lại thư')}${b('out','Đăng xuất')}</p>`],
-    wait:['Đăng nhập',()=>`<p>Đang tải…</p>${say}`],
+    wait:['',()=>SPIN],
     me:['Tài khoản',()=>`<p>${esc(u?.email)}</p>${say}<p><a href="./?da-luu">Những câu đã lưu (${saved.size})</a></p>${b('out','Đăng xuất','soft')}<p class="links">${b('del','Xóa tài khoản')}</p>`],
-    del:['Xóa tài khoản?',()=>`<p>Những câu đã lưu và ghi chú sẽ mất hẳn.</p>${say}${b('delyes','Xóa hẳn','main')}<p class="links">${b('me','Giữ lại')}</p>`]};
+    del:['Xóa tài khoản?',()=>`<p>Những câu đã lưu sẽ mất hẳn.</p>${say}${b('delyes','Xóa hẳn','main')}<p class="links">${b('me','Giữ lại')}</p>`]};
   const email=$('accIn').querySelector('[name=email]')?.value||'';
-  $('accIn').innerHTML=`<h2 id="accT">${V[view][0]}</h2>`+V[view][1]();
+  $('accIn').innerHTML=(V[view][0]&&`<h2 id="accT">${V[view][0]}</h2>`)+V[view][1]();
   const e=$('accIn').querySelector('[name=email]');if(e)e.value=email;
 }
 const go=(v,n='')=>{view=v;note=n;draw()};
 async function act(f){
-  if(busy)return;busy=true;note='';$('accIn').querySelector('.note').textContent='Đang xử lý…';
+  if(busy)return;busy=true;note='';$('accIn').querySelector('.note').innerHTML=SPIN;
   try{await f()}catch(e){note=ERR[e.code]??'Có lỗi, chưa thực hiện được. Hãy thử lại.'}
   busy=false;if($('acc').open)draw();
 }
