@@ -84,7 +84,7 @@ textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans
 #accIn .soft,#accIn .main{width:100%;min-height:48px;border-radius:8px;font-weight:600}#accIn .soft{background:var(--panel);display:flex;align-items:center;justify-content:center;gap:10px}#accIn .soft svg{width:19px}#accIn .main{background:var(--ink);color:var(--bg);margin-top:4px}
 #accIn .or{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:13px;margin:18px 0}#accIn .or::before,#accIn .or::after{content:"";flex:1;height:1px;background:var(--line)}
 #accIn .pass{position:relative;display:block}#accIn .pass input{padding-right:52px}#accIn .pass button{position:absolute;right:2px;top:2px;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}#accIn .pass svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#accIn .pass [aria-pressed=false] .slash{display:none}
-#accIn .small{font-size:13px;color:var(--soft)}#accIn .links{display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin:10px 0 0}#accIn .links>*{margin:0}#accIn .links .small{color:var(--soft)}#accIn .note:empty{display:none}#accIn .note{color:var(--red);text-align:center}
+#accIn .small{font-size:13px;color:var(--soft)}#accIn .links{display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin:10px 0 0}#accIn .links>*{margin:0}#accIn .note:empty{display:none}#accIn .note{color:var(--red);text-align:center}
 #q{appearance:none;-webkit-appearance:none}#q:focus-visible{outline:none;border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 #res>p{margin:14px 0 4px}
 /* phones: search and contents fill the visible area (above the keyboard, between browser bars); only the list scrolls */
@@ -182,7 +182,7 @@ function kept(){
   const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n);$('memoRow').innerHTML=memoRow(n);more()}
   $('mine').innerHTML=mine();
 }
-function loadCloud(){return loading||=import('./cloud.js?v=7b66f9f5').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
+function loadCloud(){return loading||=import('./cloud.js?v=fa5f2a60').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
 async function account(n){
   const waiting=!cloud?.ready();
   if(waiting){$('accIn').innerHTML='<p>Đang tải…</p>';$('acc').showModal()}
