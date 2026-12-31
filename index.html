@@ -32,8 +32,8 @@ h1{font:700 clamp(44px,6.5vw,60px)/1.2 Charm,Literata,serif;margin:0}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);font-family:var(--sans)}
 nav div{max-width:calc(var(--col) + 24px);margin:auto;padding:2px 0;display:flex;align-items:center}
 nav button{font-size:14px;color:var(--soft);position:relative}@media(hover:hover){nav button:hover{color:var(--red)}}
-#bFind::before,#bSet::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:var(--line)}
-nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSet{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-look=dark]) .sun,[data-look=dark] .moon{display:none}
+.ico{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--soft)}.ico svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.ico:hover{color:var(--red)}}#bToc svg{stroke-width:1.8}#bSet{font-size:16px}#home{display:none}
+nav button{white-space:nowrap;flex:none}#where:empty{display:none}#bSaved{margin-right:auto}#back{color:var(--red)}#look{width:44px;padding:0;display:grid;place-items:center}#look svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}:root:not([data-look=dark]) .sun,[data-look=dark] .moon{display:none}
 #where{color:var(--soft);font-size:13px;white-space:nowrap;text-align:right;padding:0 12px 0 24px;font-variant-numeric:tabular-nums}
 main{margin:auto;padding:0 20px 58vh;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 #poem{max-width:var(--col);width:100%;margin:auto}
@@ -69,14 +69,14 @@ dialog::backdrop{background:#1a1a1699}
 .in summary{padding:11px 0;font-weight:600;cursor:pointer}
 .hint{color:var(--soft);font:15px/1.6 var(--sans)}
 .c.kept::before{content:"";position:absolute;right:46px;top:10px;width:9px;height:14px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
-#clear{position:absolute;right:0;top:0;width:44px;padding:0;color:var(--soft);font:30px/1 var(--sans)}.field{position:relative;flex:1}#q{padding-right:44px}#q::-webkit-search-cancel-button{display:none}
+#clear{position:absolute;right:0;top:0;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}#clear svg{width:20px}.field{position:relative;flex:1}#q{padding-right:44px}#q::-webkit-search-cancel-button{display:none}
 #toc .top{flex-wrap:wrap;row-gap:0;padding-bottom:2px}#mine{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 18px;font-family:var(--sans);font-size:15px}#mine>*,.links button,.links a,#memoRow button,#memoRow a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--red);padding:0 10px;margin-left:-10px;font:15px var(--sans)}
 #memoRow{display:flex;flex-wrap:wrap;gap:0 14px;margin:-4px 0 4px}#memoRow .memo{flex:1 0 100%;height:auto;text-align:left;justify-content:start}#memoRow .memo[aria-label]{color:var(--ink);background:var(--bg);margin:4px 0 8px;padding:8px 12px;line-height:1.5}
 .memo{white-space:pre-wrap;overflow-wrap:anywhere}
 #memoIn{display:flex;flex-direction:column;gap:12px}#memoIn p{margin:6px 0 0;text-align:center}#memoIn .note{margin:0;color:var(--red);font:14px var(--sans)}#memoIn .note:empty{display:none}
 textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans);color:inherit;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:var(--bg)}textarea:focus-visible{outline:none;border-color:var(--red)}
 /* the page of saved couplets, ?da-luu */
-.saved header{padding:18px 16px}.saved header svg,.saved header .title p,.saved nav button:not(#bSet,#look),.saved #bSet::before{display:none}.saved h1{font-size:36px}.saved h1 a{color:inherit;text-decoration:none}
+.saved header{padding:18px 16px}.saved header svg,.saved header .title p,.saved nav :is(#bToc,#bFind,#bSaved){display:none}.saved #home{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-right:auto;font-size:14px;text-decoration:none}.saved h1{font-size:36px}.saved h1 a{color:inherit;text-decoration:none}
 .saved #poem h2{font:600 calc(var(--fs)*1.15)/1.4 var(--serif);text-align:center;margin:0 0 20px}.saved .item{padding:26px 0;border-top:1px solid var(--line);text-align:center}.item .v{display:block;color:inherit;text-decoration:none;font-size:var(--fs);line-height:1.8;text-wrap:balance}.item small,.item .links{font:14px var(--sans);color:var(--soft)}.item .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin-top:6px}.item .links>*{margin:0;font-size:14px}.item .memo{margin:12px auto 0;max-width:34em;padding:10px 14px;background:var(--tint);border-radius:4px;text-align:left;font:15px/1.6 var(--sans)}.saved .empty{text-align:center;font:15px/1.7 var(--sans);color:var(--soft)}.saved .empty button{color:var(--red)}
 #acc{width:min(440px,calc(100vw - 24px));border-radius:14px}#acc .top{border:0;justify-content:flex-end;padding-bottom:0}
 #accIn{font:15px/1.6 var(--sans);padding:0 32px 32px}#accIn h2{font:600 24px/1.3 var(--sans);margin:0 0 20px}#accIn p{margin:12px 0}
@@ -96,6 +96,9 @@ textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans
 @media(min-width:960px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,var(--col)) 420px;justify-content:center}#panel{position:sticky;top:72px;margin-top:40px;inset-block-end:auto;align-self:start;max-height:calc(100vh - 96px);border:0;box-shadow:none;border-radius:3px}}
 /* wide enough for the notes to sit beside the centred poem, so nothing moves when they open */
 @media(min-width:1440px){main:has(#panel:not([hidden])){grid-template-columns:minmax(0,1fr) var(--col) minmax(0,1fr)}#poem{grid-column:2}main:not(:has(#panel:not([hidden]))) #poem{grid-column:1}#panel{grid-column:3;width:min(100%,420px)}}
+@media(max-width:385px){nav .ico,nav #look{width:40px}nav #back{padding:0 6px}}
+/* smallest phones: room for five icons and the resume button */
+@media(max-width:359px){nav .ico,nav #look{width:36px}nav #back{padding:0 4px;font-size:13px}}
 </style><script>
 // Google Analytics, only on the live site, with advertising features off.
 if(location.hostname=='duc-ph.github.io'){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-TDRTW15WY2',{allow_google_signals:false,allow_ad_personalization_signals:false});
@@ -115,15 +118,15 @@ const s=document.createElement('script');s.async=true;s.src='https://www.googlet
 <g fill="none" stroke="var(--wash)" stroke-linecap="round" stroke-width="1.5" filter="url(#br)"><path stroke-opacity=".3" d="M170 176h130M400 172h210M250 187h90M500 184h110"/></g>
 <path fill="var(--wash)" d="M282 169q17 7 37 0-5 7-11 7h-17q-6 0-9-7zM299 169l1-16 1 16z"/></svg>
 </header>
-<nav><div><button id="bToc">Mục lục</button><button id="bFind">Tìm</button><button id="bSet" aria-label="Cỡ chữ">Aa</button><button id="back" hidden></button><span id="where"></span><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
+<nav><div><a id="home" href="./">← Về truyện</a><button id="bToc" class="ico" aria-label="Mục lục" title="Mục lục"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="bFind" class="ico" aria-label="Tìm" title="Tìm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button id="bSet" class="ico" aria-label="Cỡ chữ" title="Cỡ chữ">Aa</button><a id="bSaved" class="ico" href="./?da-luu" aria-label="Những câu đã lưu" title="Những câu đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/></svg></a><button id="back" hidden></button><span id="where"></span><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
 <main><article id="poem" lang="vi"><p id="load">Đang tải truyện…</p></article>
 <aside id="panel" aria-live="polite" hidden></aside></main>
 
-<dialog id="toc" aria-label="Mục lục"><div class="top"><strong>Mục lục</strong><button data-x>Đóng</button><div id="mine"></div></div><div class="in" id="tocIn"></div></dialog>
-<dialog id="find" aria-label="Tìm"><div class="top"><div class="field"><input id="q" type="search" placeholder="Một từ, hoặc số câu" aria-label="Tìm trong truyện"><button id="clear" type="button" aria-label="Xóa chữ đã gõ" hidden>×</button></div><button data-x>Đóng</button></div><div class="in" id="res"></div></dialog>
-<dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x>Đóng</button></div><div class="in"><div class="set" id="sSize"></div></div></dialog>
+<dialog id="toc" aria-label="Mục lục"><div class="top"><strong>Mục lục</strong><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="mine"></div></div><div class="in" id="tocIn"></div></dialog>
+<dialog id="find" aria-label="Tìm"><div class="top"><div class="field"><input id="q" type="search" placeholder="Một từ, hoặc số câu" aria-label="Tìm trong truyện"><button id="clear" type="button" aria-label="Xóa chữ đã gõ" title="Xóa chữ đã gõ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m9 9 6 6M15 9l-6 6" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="res"></div></dialog>
+<dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in"><div class="set" id="sSize"></div></div></dialog>
 <dialog id="memo" aria-label="Ghi chú"><div class="top"><strong>Ghi chú</strong><button data-x>Xong</button></div><div class="in" id="memoIn"><p id="memoV" lang="vi"></p><p class="note" role="status"></p><textarea id="memoT" maxlength="2000" aria-label="Ghi chú" placeholder="Viết điều bạn muốn nhớ về câu này"></textarea></div></dialog>
-<dialog id="acc" aria-labelledby="accT"><div class="top"><button data-x>Đóng</button></div><div class="in" id="accIn"><p>Đang tải…</p></div></dialog>
+<dialog id="acc" aria-labelledby="accT"><div class="top"><button data-x class="ico" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="in" id="accIn"><p>Đang tải…</p></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
