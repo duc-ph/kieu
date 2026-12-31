@@ -72,7 +72,7 @@ function draw(){
     up:['Create account',()=>`${form('up','Create account',1)}<p class="links">${b('in','I have an account')}</p>`],
     verify:['Confirm your email',()=>`<p>Open the link we sent to <b>${esc(u?.email)}</b>.</p><p class="small">Not there? Check your spam folder.</p>${say}${b('check','I’ve confirmed','main')}<p class="links">${b('again','Send again')}${b('out','Sign out')}</p>`],
     wait:['',()=>SPIN],
-    me:[esc(u?.email),()=>`${say}${b('out','Sign out','soft')}<p class="links">${b('del','Delete account','small')}</p>`],
+    me:[esc(u?.displayName||u?.email),()=>`${u.displayName?`<p class="small mail">${esc(u.email)}</p>`:''}${say}${b('out','Sign out','soft')}<p class="links">${b('del','Delete account','small')}</p>`],
     del:['Delete account?',()=>`<p>Your saved lines will be gone for good.</p>${say}${b('delyes','Delete','main')}<p class="links">${b('me','Keep it')}</p>`]};
   const email=$('accIn').querySelector('[name=email]')?.value||'';
   $('accIn').innerHTML=(V[view][0]&&`<h2 id="accT" class="v-${view}">${V[view][0]}</h2>`)+V[view][1]();
@@ -86,7 +86,7 @@ async function act(f){
 }
 const entered=()=>{if(view=='in'||view=='up')view='wait'};
 const confirmed=async()=>{const u=auth.currentUser;await u.reload();if(!u.emailVerified)return false;await arrive(u);return true};
-const verifyMail=u=>sendEmailVerification(u,{url:location.origin+location.pathname+(want.get()?'#cau-'+want.get():'')});
+const verifyMail=u=>sendEmailVerification(u,{url:location.origin+location.pathname+(want.get()?'#line-'+want.get():'')});
 const DO={
   eye:()=>{const e=$('accIn').querySelector('[data-a=eye]'),i=$('accIn').querySelector('[name=pass]'),on=i.type=='password';i.type=on?'text':'password';e.setAttribute('aria-pressed',on)},
   in:()=>go('in'),up:()=>go('up'),me:()=>go('me'),del:()=>go('del'),

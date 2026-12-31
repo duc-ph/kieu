@@ -26,6 +26,6 @@ await Promise.all([['m',390,800,'light'],['w',1200,850,'dark']].map(async([k,w,h
  if(k=='m'){await p.evaluate(()=>document.querySelector('#c3253').click());await p.waitForTimeout(1500);const m=()=>p.evaluate(()=>{const q=document.querySelector('#panel').getBoundingClientRect(),c=document.querySelector('.c.on').getBoundingClientRect();return[q.height/innerHeight,c.top>40&&c.bottom<=q.top]});
   const s=await m();await p.evaluate(()=>{document.querySelector('#panel').scrollTop=30});await p.waitForTimeout(500);const t=await m();ok('box grows from 38% to at most 50%, couplet stays visible '+JSON.stringify([s,t]),s[0]<=.385&&t[0]>s[0]&&t[0]<=.505&&s[1]&&t[1]);await p.click('[data-shut]')}
  ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await p.goto('about:blank');await p.goto('http://localhost:8123/#cau-3253');await p.waitForSelector('#c1');await p.waitForTimeout(400);ok('link scrolls, nothing opens',await p.isHidden('#panel')&&await p.evaluate(()=>document.querySelector('#c3253').getBoundingClientRect().top<innerHeight));
+ await p.goto('about:blank');await p.goto('http://localhost:8123/#line-3253');await p.waitForSelector('#c1');await p.waitForTimeout(400);ok('link scrolls, nothing opens',await p.isHidden('#panel')&&await p.evaluate(()=>document.querySelector('#c3253').getBoundingClientRect().top<innerHeight));
  ok('no page errors '+er,!er.length)}));
 await b.close();srv.close()})();

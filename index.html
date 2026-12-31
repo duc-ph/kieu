@@ -71,11 +71,11 @@ dialog::backdrop{background:#1a1a1699}
 .c.kept::before{content:"";position:absolute;right:46px;top:10px;width:9px;height:14px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
 #clear{position:absolute;right:0;top:0;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}#clear svg{width:20px}.field{position:relative;flex:1}#q{padding-right:44px}#q::-webkit-search-cancel-button{display:none}
 .links button,.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--red);padding:0 10px;margin-left:-10px;font:15px var(--sans)}
-/* the page of saved couplets, ?da-luu */
+/* the page of saved couplets, ?saved */
 .saved header{padding:18px 16px}.saved header svg,.saved header .title p,.saved nav :is(#bToc,#bFind,#bSaved){display:none}.saved nav #home{display:grid}.saved nav #home{margin-right:auto}.saved h1{font-size:36px}.saved h1 a{color:inherit;text-decoration:none}
 .saved #poem h2{font:600 calc(var(--fs)*1.15)/1.4 var(--serif);text-align:center;margin:0 0 20px}.saved .item{padding:26px 0;border-top:1px solid var(--line);text-align:center}.item .v{display:block;color:inherit;text-decoration:none;font-size:var(--fs);line-height:1.8;text-wrap:balance}.item small{font:14px var(--sans);color:var(--soft)}.acts{display:flex;justify-content:center;gap:4px;margin-top:6px}.acts .on{color:var(--red)}.acts .on svg{fill:currentColor}.saved .empty{text-align:center;font:15px/1.7 var(--sans);color:var(--soft)}.saved .empty button{color:var(--red)}
 #acc{width:min(440px,calc(100vw - 24px));border-radius:14px}#acc .top{border:0;justify-content:flex-end;padding-bottom:0}
-#accIn{font:15px/1.6 var(--sans);padding:0 32px 32px}#accIn h2{font:600 24px/1.3 var(--sans);margin:0 0 20px}#accIn h2.v-me{font-size:17px;text-align:center;overflow-wrap:anywhere}#accIn p{margin:12px 0}
+#accIn{font:15px/1.6 var(--sans);padding:0 32px 32px}#accIn h2{font:600 24px/1.3 var(--sans);margin:0 0 20px}#accIn h2.v-me{font-size:22px;text-align:center;overflow-wrap:anywhere}#accIn h2:has(+.mail){margin-bottom:2px}#accIn .mail{text-align:center;font-size:14px;margin:0 0 20px;overflow-wrap:anywhere}#accIn p{margin:12px 0}
 #accIn label{display:block;margin:0 0 16px;font-weight:600}#accIn input{display:block;margin-top:4px;min-height:48px;border-color:var(--line);border-radius:8px;font-weight:400}#accIn input:focus-visible{outline:none;border-color:var(--red)}
 #accIn .soft,#accIn .main{width:100%;min-height:48px;border-radius:8px;font-weight:600}#accIn .soft{background:var(--panel);display:flex;align-items:center;justify-content:center;gap:10px}#accIn .soft svg{width:19px}#accIn .main{background:var(--ink);color:var(--bg);margin-top:4px}
 #accIn .or{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:13px;margin:18px 0}#accIn .or::before,#accIn .or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -118,7 +118,7 @@ const s=document.createElement('script');s.async=true;s.src='https://www.googlet
 <g fill="none" stroke="var(--wash)" stroke-linecap="round" stroke-width="1.5" filter="url(#br)"><path stroke-opacity=".3" d="M170 176h130M400 172h210M250 187h90M500 184h110"/></g>
 <path fill="var(--wash)" d="M282 169q17 7 37 0-5 7-11 7h-17q-6 0-9-7zM299 169l1-16 1 16z"/></svg>
 </header>
-<nav><div><a id="home" class="ico" href="./" aria-label="Back to the poem" title="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></svg></a><button id="bToc" class="ico" aria-label="Contents" title="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="bFind" class="ico" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button id="bSet" class="ico" aria-label="Text size" title="Text size">Aa</button><a id="bSaved" class="ico" href="./?da-luu" aria-label="Saved lines" title="Saved lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/></svg></a><button id="back" hidden></button><span id="where"></span><button id="bAcc" class="ico" data-acc aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
+<nav><div><a id="home" class="ico" href="./" aria-label="Back to the poem" title="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></svg></a><button id="bToc" class="ico" aria-label="Contents" title="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button><button id="bFind" class="ico" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button id="bSet" class="ico" aria-label="Text size" title="Text size">Aa</button><a id="bSaved" class="ico" href="./?saved" aria-label="Saved lines" title="Saved lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/></svg></a><button id="back" hidden></button><span id="where"></span><button id="bAcc" class="ico" data-acc aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button><button id="look" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></div></nav>
 <main><article id="poem" lang="vi"><div id="load"><div class="spin" role="status" aria-label="Loading"></div></div></article>
 <aside id="panel" aria-live="polite" hidden></aside></main>
 
@@ -190,7 +190,7 @@ function kept(){
   document.querySelectorAll('#poem .kept').forEach(e=>e.classList.remove('kept'));for(const n of cloud?.saved||[])$('c'+n)?.classList.add('kept');
   const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n)}
 }
-function loadCloud(){return loading||=import('./cloud.js?v=2775eb26').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
+function loadCloud(){return loading||=import('./cloud.js?v=fdecb898').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
 async function account(n){
   const waiting=!cloud?.ready();
   if(waiting){$('accIn').innerHTML=SPIN;$('acc').showModal()}
@@ -200,10 +200,11 @@ async function keep(n){
   if(!cloud?.ready())return account(n);
   try{await(isKept(n)?cloud.remove(n):cloud.save(n))}catch{const b=document.querySelector(`[data-keep="${n}"]`);say('Couldn’t save. Check your connection and try again.',b)}
 }
-const savedPage=new URLSearchParams(location.search).has('da-luu');
+if(/[?&]da-luu\b/.test(location.search))history.replaceState(null,'','?saved'); // the old address
+const savedPage=new URLSearchParams(location.search).has('saved');
 function renderSaved(failed){
   const k=cloud?.ready()?[...cloud.saved].filter(n=>byLine[n]).sort((a,b)=>a-b):null;
-  $('poem').innerHTML='<h2>Saved lines</h2>'+(k?k.length?k.map(n=>`<section class="item"><a class="v" href="./#cau-${n}" lang="vi">${verse(byLine[n])}</a><small>Lines ${n}–${n+1}</small><div class="acts"><a class="ico" href="./#cau-${n}" aria-label="Read in the poem" title="Read in the poem">${ICON.read}</a><button class="ico" data-copy="${n}" aria-label="Copy" title="Copy">${ICON.copy}</button><button class="ico on" data-keep="${n}" aria-label="Remove" title="Remove">${ICON.save}</button></div><div class="say" role="status"></div></section>`).join(''):'<p class="empty">Nothing saved yet.</p>'
+  $('poem').innerHTML='<h2>Saved lines</h2>'+(k?k.length?k.map(n=>`<section class="item"><a class="v" href="./#line-${n}" lang="vi">${verse(byLine[n])}</a><small>Lines ${n}–${n+1}</small><div class="acts"><a class="ico" href="./#line-${n}" aria-label="Read in the poem" title="Read in the poem">${ICON.read}</a><button class="ico" data-copy="${n}" aria-label="Copy" title="Copy">${ICON.copy}</button><button class="ico on" data-keep="${n}" aria-label="Remove" title="Remove">${ICON.save}</button></div><div class="say" role="status"></div></section>`).join(''):'<p class="empty">Nothing saved yet.</p>'
     :`<p class="empty">${failed?'Couldn’t connect. Check your connection and reload.':store('user')&&!cloud?.ready()&&!settled?SPIN:'Sign in to see your saved lines.<br><button data-acc>Sign in</button>'}</p>`);
 }
 let settled=false;
@@ -285,7 +286,7 @@ $('bSet').onclick=()=>{settings();$('set').showModal()};
 addEventListener('keydown',e=>{if(e.key=='Tab'||e.key.startsWith('Arrow'))root.dataset.keys=''},true);addEventListener('pointerdown',()=>delete root.dataset.keys,true);
 setLook(look);$('look').onclick=()=>setLook(look=='dark'?'light':'dark');applySize();settings();
 
-function fromHash(){const m=/^#cau-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
+function fromHash(){const m=/^#(?:line|cau)-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
 async function start(state){
   try{
     const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();

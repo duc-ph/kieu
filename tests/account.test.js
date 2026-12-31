@@ -46,7 +46,7 @@ async function email(b){
   await p.fill('[name=pass]','abc');await p.click('[data-a=eye]');ok('eye shows the password',await p.getAttribute('[name=pass]','type')=='text');await p.click('[data-a=up]');await shot(p,'signup');await p.fill('[name=email]',e);await p.fill('[name=pass]',pass);await p.click('form .main');
   await p.waitForSelector('[data-a=check]');await shot(p,'verify');ok('asks to confirm the email',(await p.textContent('#accIn')).includes(e));
   await p.click('[data-a=check]');await p.waitForFunction(()=>/Not confirmed/.test(document.querySelector('.note[role=status]:not(:empty)')?.textContent));ok('waits until it is confirmed',true);
-  const c=(await codes(e))[0];ok('the email leads back to the couplet',decodeURIComponent(c.oobLink).includes('#cau-1035'));await fetch(c.oobLink,{redirect:'manual'});
+  const c=(await codes(e))[0];ok('the email leads back to the couplet',decodeURIComponent(c.oobLink).includes('#line-1035'));await fetch(c.oobLink,{redirect:'manual'});
   const y=await p.evaluate(()=>scrollY);await p.click('[data-a=check]');await p.waitForSelector('#c1035.kept');await p.waitForFunction(()=>!document.querySelector('#acc').open);
   ok('back at the same place, couplet saved',await p.evaluate(()=>scrollY)==y&&await p.locator('#c1035.on').count()==1&&await p.getAttribute('[data-keep]','aria-pressed')=='true');
   await shot(p,'kept');
@@ -59,7 +59,7 @@ async function email(b){
   await p.locator('.item [data-keep]').nth(1).click();await p.waitForFunction(()=>document.querySelectorAll('.item').length==1);await p.waitForTimeout(400);ok('one tap removes',true);
   await p.click('#home');await p.waitForSelector('#c1035.kept');await p.click('#bSaved');await p.waitForSelector('.item');ok('bookmark in the top bar opens the saved page, and back',await p.isVisible('#home')&&await p.isHidden('#bSaved'));await p.click('.item .acts a');await p.waitForSelector('#c1035.kept');ok('link returns to the couplet',await p.evaluate(()=>{const r=document.querySelector('#c1035').getBoundingClientRect();return r.top>=0&&r.top<300}));
   // another device
-  const x2=await context(b,{viewport:{width:1200,height:760},hasTouch:false}),q=await page(x2,'?da-luu');await q.waitForSelector('.empty button');ok('saved page asks to sign in',true);
+  const x2=await context(b,{viewport:{width:1200,height:760},hasTouch:false}),q=await page(x2,'?da-luu');await q.waitForSelector('.empty button');ok('old address leads to the new one',q.url().endsWith('/?saved'));ok('saved page asks to sign in',true);
   await p.evaluate(()=>document.querySelector('#c1501').scrollIntoView());await p.waitForTimeout(400);const at=await p.evaluate(()=>JSON.parse(localStorage['kieu.at']));await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(500);
   await q.click('.empty button');await q.waitForSelector('#accIn form');await q.fill('[name=email]',e);await q.fill('[name=pass]','sai-mat-khau');await q.click('form .main');await q.waitForFunction(()=>/Wrong email/.test(document.querySelector('#accIn .note').textContent));ok('wrong password explained',true);
   await q.fill('[name=pass]',pass);await q.click('form .main');await q.waitForSelector('.item');ok('saved items on another device',(await q.textContent('.item')).includes('Bốn bề bát ngát'));await q.waitForSelector('[data-a=out]');await shot(q,'account-wide');await q.click('#acc [data-x]');await shot(q,'saved-wide');
@@ -76,10 +76,10 @@ async function google(b){
   // the stand-in window answers only once, so the frame must be ready
   await (async()=>{for(let i=0;i<60;i++){const f=p.frames().find(f=>f.url().includes('/auth/iframe'));if(f&&await f.evaluate(()=>{try{return !!parentContainer}catch{return false}}).catch(()=>false))return;await p.waitForTimeout(250)}throw Error('helper frame not ready')})();
   const [w]=await Promise.all([p.waitForEvent('popup'),p.click('[data-a=google]')]);await w.waitForLoadState('load');
-  await w.evaluate(()=>document.querySelector('#add-account-button').click());await w.evaluate(m=>{const e=document.querySelector('#email-input');e.value=m;e.dispatchEvent(new Event('input',{bubbles:true}))},`g${id}@gmail.com`);await w.evaluate(()=>document.querySelector('#sign-in').click());
+  await w.evaluate(()=>document.querySelector('#add-account-button').click());await w.evaluate(m=>{const e=document.querySelector('#email-input');e.value=m;e.dispatchEvent(new Event('input',{bubbles:true}))},`g${id}@gmail.com`);await w.evaluate(()=>{document.querySelector('#display-name-input').value='Thúy <i>Kiều</i>';document.querySelector('#sign-in').click()});
   await p.waitForSelector('#c3.kept');await p.waitForFunction(()=>!document.querySelector('#acc').open);ok('Google: saved straight after signing in',await p.locator('#c3.on').count()==1);
   await p.reload();await p.waitForSelector('#c3.kept');ok('still signed in after a reload',true);
-  await p.click('#bAcc');await p.click('[data-a=out]');await p.waitForSelector('#accIn form');ok('sign out clears the marks',await p.locator('.kept').count()==0);
+  await p.click('#bAcc');await p.waitForSelector('#accIn .mail');ok('name first, email below',await p.textContent('#accT')=='Thúy <i>Kiều</i>'&&(await p.textContent('#accIn .mail'))==`g${id}@gmail.com`);await shot(p,'name');await p.click('[data-a=out]');await p.waitForSelector('#accIn form');ok('sign out clears the marks',await p.locator('.kept').count()==0);
   // closing the dialog drops the wish to save
   await p.click('#acc [data-x]');await tap(p,'#c5');await p.click('[data-keep]');await p.waitForSelector('#accIn form');await p.click('#acc [data-x]');await p.waitForFunction(()=>!localStorage['kieu.want'],null,{timeout:2000}).catch(()=>{});ok('closing cancels the save',await p.evaluate(()=>!localStorage['kieu.want']));
 }
