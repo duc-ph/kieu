@@ -79,7 +79,7 @@ async function google(b){
   await (async()=>{for(let i=0;i<60;i++){const f=p.frames().find(f=>f.url().includes('/auth/iframe'));if(f&&await f.evaluate(()=>{try{return !!parentContainer}catch{return false}}).catch(()=>false))return;await p.waitForTimeout(250)}throw Error('helper frame not ready')})();
   const [w]=await Promise.all([p.waitForEvent('popup'),p.click('[data-a=google]')]);await w.waitForLoadState('load');
   await w.evaluate(()=>document.querySelector('#add-account-button').click());await w.evaluate(m=>{const e=document.querySelector('#email-input');e.value=m;e.dispatchEvent(new Event('input',{bubbles:true}))},`g${id}@gmail.com`);await w.evaluate(()=>document.querySelector('#sign-in').click());
-  await p.waitForSelector('#c3.kept');ok('Google: saved straight after signing in',!await p.evaluate(()=>document.querySelector('#acc').open));
+  await p.waitForSelector('#c3.kept');await p.waitForFunction(()=>!document.querySelector('#acc').open);ok('Google: saved straight after signing in',await p.locator('#c3.on').count()==1);
   await p.reload();await p.waitForSelector('#c3.kept');ok('still signed in after a reload',true);
   await tap(p,'#bToc');await p.click('[data-acc]');await p.click('[data-a=out]');await p.waitForSelector('#accIn form');ok('sign out clears the marks',await p.locator('.kept').count()==0);
   // closing the dialog drops the wish to save

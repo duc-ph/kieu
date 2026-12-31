@@ -25,7 +25,7 @@ Then open <http://localhost:8000>.
 ## Files
 
 - `index.html`: the whole interface.
-- `cloud.js`: accounts, saved couplets and notes.
+- `cloud.js`: accounts, saved couplets and notes. After changing it, run `tests/check_data.py`, which gives the version to put in `index.html`.
 - `firestore.rules`: who can read and write what in the database.
 - `rieng-tu.html`: the privacy page.
 - `kieu.json`: the verse and explanations, one passage per line.

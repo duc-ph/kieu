@@ -1,4 +1,13 @@
 """Check kieu.json: all 3,254 lines, no gaps, and every note matches the verse in order."""
+
+# Browsers cache cloud.js for ten minutes, so its address carries a version. Without it a new page can meet an old file.
+import hashlib, pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+v = hashlib.sha256((root / 'cloud.js').read_bytes()).hexdigest()[:8]
+if f"import('./cloud.js?v={v}')" not in (root / 'index.html').read_text(encoding='utf-8'):
+    raise SystemExit(f"index.html must import './cloud.js?v={v}' (cloud.js has changed)")
+print('OK: cloud.js version')
+
 import json
 from pathlib import Path
 
