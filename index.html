@@ -200,8 +200,16 @@ const isKept=n=>!!cloud?.saved.has(n),keepButton=n=>`<button data-keep="${n}" ar
 const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,ICON={copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>'),done:svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),save:svg('<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z"/>'),close:svg('<path d="M6 6l12 12M18 6 6 18"/>'),read:svg('<path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2zM12 6.5v14"/>')};
 // messages appear in the explanation box, or under the couplet on the saved page
 const say=(t,b)=>{const e=b?.closest('.item')?.querySelector('.say')||$('say');if(e){e.textContent=t;more()}};
+// Copies at once and says whether it worked. The newer clipboard API may never answer on some phones.
+function copyNow(t){
+  const e=document.createElement('span'),s=getSelection(),r=document.createRange();e.textContent=t;e.style.cssText='position:fixed;top:0;opacity:0;white-space:pre;-webkit-user-select:text;user-select:text';
+  e.addEventListener('copy',x=>{x.preventDefault();x.clipboardData.setData('text/plain',t)});
+  document.body.append(e);r.selectNodeContents(e);s.removeAllRanges();s.addRange(r);
+  try{return document.execCommand('copy')}catch{return false}finally{s.removeAllRanges();e.remove()}
+}
 async function copy(n,b){
-  try{await navigator.clipboard.writeText(byLine[n].a+'\n'+byLine[n].b)}catch{return say('Couldn’t copy.',b)}
+  const t=byLine[n].a+'\n'+byLine[n].b;
+  try{if(!copyNow(t))await Promise.race([navigator.clipboard.writeText(t),new Promise((_,no)=>setTimeout(no,1500))])}catch{return say('Couldn’t copy.',b)}
   say('',b);b.innerHTML=ICON.done;b.setAttribute('aria-label','Copied');setTimeout(()=>{b.innerHTML=ICON.copy;b.setAttribute('aria-label','Copy')},1500);
 }
 const verse=c=>`${esc(c.a)}<br>${esc(c.b)}`;
