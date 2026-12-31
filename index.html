@@ -103,7 +103,7 @@ dialog::backdrop{background:#1a1a1699}
 @media(max-width:359px){nav .ico,nav #look{width:33px}nav #back{padding:0 4px;font-size:13px}#back span{display:none}}
 /* waiting */
 .spin{width:26px;height:26px;margin:72px auto;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
-#load{text-align:center}#accIn>.spin{margin:120px auto 140px}.note .spin{width:20px;height:20px;margin:0 auto}
+#load{text-align:center;font-family:var(--sans)}.rest,#load button{color:var(--red);min-height:44px;padding:0 10px;margin-left:-10px}#load button{margin:0}#accIn>.spin{margin:120px auto 140px}.note .spin{width:20px;height:20px;margin:0 auto}
 @media(max-width:959px){#set{width:100%;max-width:none;margin:auto 0 0;border-width:1px 0 0;border-radius:14px 14px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:480px) and (max-width:959px){#set{padding-inline:calc(50% - 170px)}}
 </style><script>
@@ -187,6 +187,7 @@ function show(id,quiet){ // id: 'c12' couplet, or 's9' summary of the passage st
    :para(s.sv));
   if(!same)p.classList.remove('tall');p.hidden=false;if(!same)p.scrollTop=0;more();
   if(!quiet){
+    settling=false;
     const a=$('c'+on[0].n).getBoundingClientRect(),bottom=wide.matches?innerHeight-20:innerHeight-Math.min(p.scrollHeight,innerHeight*.5)-12;
     // opening the summary from one of its couplets leaves the page where it is
     if(!inside&&(a.top<56||a.bottom>bottom||!isC&&a.top>bottom/2))scrollTo({top:scrollY+a.top-Math.max(76,Math.min(130,bottom-a.height)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -210,13 +211,17 @@ function kept(){
   document.querySelectorAll('#poem .kept').forEach(e=>e.classList.remove('kept'));for(const n of cloud?.saved||[])$('c'+n)?.classList.add('kept');
   const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n)}
 }
-function loadCloud(){return loading||=import('./cloud.js?v=6f30a1e2').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
+function loadCloud(){return loading||=import('./cloud.js?v=66df690f').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
 async function account(n){
   const waiting=!cloud?.ready();
   if(waiting){$('accIn').innerHTML=SPIN;$('acc').showModal()}
   try{const m=await loadCloud();if(waiting&&!$('acc').open)return;if(n&&m.ready()){$('acc').close();if(!m.saved.has(n))await m.save(n)}else m.open(n)}catch{$('accIn').innerHTML='<p>Couldn’t connect.</p>'}
 }
 async function keep(n){
+  if(!cloud?.ready()&&store('user')==1){ // signed in, but the account is still loading
+    try{await loadCloud()}catch{return say('Couldn’t save.',document.querySelector(`[data-keep="${n}"]`))}
+    if(cloud.ready()&&isKept(n))return;
+  }
   if(!cloud?.ready())return account(n);
   try{await(isKept(n)?cloud.remove(n):cloud.save(n))}catch{const b=document.querySelector(`[data-keep="${n}"]`);say('Couldn’t save.',b)}
 }
@@ -246,8 +251,8 @@ function toc(){
     h+=`<button class="r" data-j="c${s.s}"><span lang="vi">${esc(s.tv)}</span><small>Lines ${s.s}–${s.e}</small></button>`});
   $('tocIn').innerHTML=h+'</details>';
 }
-const row=(c,x)=>`<button class="r" data-j="c${c.n}"><span lang="vi">${esc(c.a)}<br>${esc(c.b)}</span><small>${x?`<span lang="vi">${esc(x)}</span> · `:''}Line ${c.n}</small></button>`;
-function search(){
+const row=(c,x)=>`<button class="r" data-j="c${c.n}"><span lang="vi">${esc(c.a)}<br>${esc(c.b)}</span><small>${x?`<span lang="vi">${esc(x)}</span> · `:''}Lines ${c.n}–${c.n+1}</small></button>`;
+function search(all){ // all: 'V' or 'M', the list to show in full
   const q=$('q').value.trim().normalize('NFC');
   if(!q){$('res').innerHTML='';return}
   if(/^\d+$/.test(q)){const n=+q;$('res').innerHTML=n>=1&&n<=3254?row(byLine[+coupletOf(n).slice(1)]):'<p>Nothing found.</p>';return}
@@ -256,8 +261,8 @@ function search(){
   // whole words spelled exactly as typed come first, then whole words with other marks, then the rest
   const word=new RegExp('(?<!\\p{L})'+re.source+'(?!\\p{L})','u'),rank=t=>` ${t} `.includes(` ${k} `)?0:word.test(t)?1:2;
   for(const [l,f] of [[V,'t'],[M,'vt']]){for(const c of l)c.r=rank(c[f]);l.sort((a,b)=>a.r-b.r||a.n-b.n)}
-  const cut=(a,f)=>a.slice(0,60).map(f).join('')+(a.length>60?`<p class="hint">${a.length-60} more</p>`:'');
-  $('res').innerHTML=(V.length?`<p><b>In the poem: ${V.length}</b></p>`+cut(V,c=>row(c)):'')+(M.length?`<p><b>In the explanations: ${M.length}</b></p>`+cut(M,c=>row(c,c.v)):'')||'<p>Nothing found.</p>';
+  const cut=(a,k,f)=>{const m=all==k?a.length:60;return a.slice(0,m).map(f).join('')+(a.length>m?`<button class="rest" data-all="${k}">${a.length-m} more</button>`:'')};
+  $('res').innerHTML=(V.length?`<p><b>In the poem: ${V.length}</b></p>`+cut(V,'V',c=>row(c)):'')+(M.length?`<p><b>In the explanations: ${M.length}</b></p>`+cut(M,'M',c=>row(c,c.v)):'')||'<p>Nothing found.</p>';
 }
 // The saved place is only replaced once the reader is clearly reading somewhere else,
 // so opening the page or looking something up never loses it.
@@ -265,7 +270,7 @@ function hold(n){back=n;held=true;away=0;$('back').innerHTML=`Resume <span>line 
 function release(){held=false;$('back').hidden=true}
 // Open at the last couplet read. Until the reader touches the page, keep it in place while fonts load.
 let touched=false,settling=false;const openedAt=store('t')||0;
-for(const e of ['pointerdown','touchstart','wheel','keydown'])addEventListener(e,()=>{touched=true;settling=false},{capture:true,passive:true});
+for(const e of ['pointerdown','touchmove','wheel','keydown'])addEventListener(e,x=>{touched=true;if(e!='pointerdown'||x.target==root)settling=false},{capture:true,passive:true}); // a tap alone does not move the page
 function openAt(n){
   release();settling=true;const go=()=>{if(settling)$('c'+n).scrollIntoView({block:'start'})};go();cur=n;
   document.fonts.ready.then(()=>{go();setTimeout(()=>{go();settling=false},400)});
@@ -293,10 +298,21 @@ document.addEventListener('keydown',e=>{
   else if(e.key=='Escape'&&sel)shut();
   else if(sel&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();$('panel').querySelector(`[aria-label=${e.key=='ArrowRight'?'Next':'Previous'}]`).click()}
 });
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
+// A press outside a dialog closes it; one that starts inside (selecting text) or lands in its padding does not.
+// The back button or gesture closes it too, instead of leaving the site.
+const inDialog=()=>history.state?.dialog;if(inDialog())history.replaceState(null,'');
+document.querySelectorAll('dialog').forEach(d=>{
+  const out=e=>{const r=d.getBoundingClientRect();return e.target==d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};let down=false;
+  d.addEventListener('pointerdown',e=>down=out(e));d.addEventListener('click',e=>{if(down&&out(e))d.close()});
+  const showModal=d.showModal;d.showModal=()=>{showModal.call(d);if(!inDialog())history.pushState({dialog:1},'')};
+  d.addEventListener('close',()=>{if(inDialog()&&!document.querySelector('dialog[open]'))history.back()});
+});
+addEventListener('popstate',()=>{if(!inDialog())document.querySelectorAll('dialog[open]').forEach(d=>d.close())});
 $('bToc').onclick=()=>{if(!secs.length)return;toc();$('toc').showModal();$('tocIn').querySelector(':scope>details[open]')?.scrollIntoView({block:'nearest'})};
 $('bFind').onclick=()=>{if(!secs.length)return;search();$('find').showModal();$('q').focus()};
 $('q').oninput=()=>{$('clear').hidden=!$('q').value;search();$('res').scrollTop=0};
+$('q').onkeydown=e=>{if(e.key=='Enter'&&matchMedia('(hover:none)').matches)$('q').blur()}; // puts the phone keyboard away
+$('res').onclick=e=>{const k=e.target.dataset.all;if(k)search(k)};
 $('clear').onpointerdown=e=>e.preventDefault(); // keeps the phone keyboard open
 $('clear').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
 // follow the visible area, which shrinks and moves when the phone keyboard opens
@@ -305,13 +321,13 @@ if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()
 $('bSet').onclick=()=>$('set').showModal();$('less').onclick=()=>step(-1);$('plus').onclick=()=>step(1);
 $('looks').onclick=e=>{const k=e.target.dataset.look;if(k){setLook(k);$('looks').querySelector(`[data-look=${k}]`).focus()}};
 addEventListener('keydown',e=>{if(e.key=='Tab'||e.key.startsWith('Arrow'))root.dataset.keys=''},true);addEventListener('pointerdown',()=>delete root.dataset.keys,true);
-setLook(look);$('look').onclick=()=>setLook(LOOKS[look][3]?store('day')||'light':store('night')||'dark');applySize();root.toggleAttribute('data-user',!!store('user'));
+setLook(look);$('look').onclick=()=>setLook(LOOKS[look][3]?store('day')||'light':store('night')||'dark');applySize();root.toggleAttribute('data-user',store('user')==1);
 
 function fromHash(){const m=/^#(?:line|cau)-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
 async function start(state){
   try{
     const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();
-  }catch{$('load').textContent='Couldn’t load the poem.';return}
+  }catch{$('load').innerHTML='<p>Couldn’t load the poem.</p><button>Try again</button>';$('load').querySelector('button').onclick=()=>location.reload();return}
   for(const s of secs){for(const c of s.c){c.sec=s;c.t=fold(c.a+' '+c.b);c.vt=fold(c.v);byLine[c.n]=c;order.push('c'+c.n)}}
   if(savedPage){
     root.classList.add('saved');$('poem').lang='en';document.title='Saved · Truyện Kiều';document.querySelector('h1').innerHTML='<a href="./">Truyện Kiều</a>';renderSaved();

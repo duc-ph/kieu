@@ -9,7 +9,7 @@ const app=initializeApp({apiKey:'AIzaSyBJV-1q169qHhuDj8cQ0R2U6O_zSm908ww',authDo
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode='en';
 
 export const saved=new Set(); // couplet line numbers
-let page,view='in',note='',busy=false,timer=0,place=null,signed=false,started=false;
+let page,view='in',note='',busy=false,timer=0,place=null,signed=false,started=false,deleting=false,run=0;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 export const ready=()=>signed;
 const mine=()=>doc(db,'users',auth.currentUser.uid);
@@ -25,9 +25,9 @@ export async function start(p){
   let first;const loaded=new Promise(r=>first=r);
   onAuthStateChanged(auth,u=>arrive(u).finally(first));await loaded;started=true;
 }
-async function arrive(u){
-  saved.clear();signed=false;
-  if(u)localStorage.setItem('kieu.user','1');else localStorage.removeItem('kieu.user');
+async function arrive(u,stay){ // stay: the reader asked to see the account
+  saved.clear();signed=false;let next='me';
+  if(u)localStorage.setItem('kieu.user',u.emailVerified?'1':'2');else localStorage.removeItem('kieu.user');
   if(u&&u.emailVerified){
     try{
       // a token issued before the email was confirmed still says "not confirmed"
@@ -38,9 +38,10 @@ async function arrive(u){
       // a newer place from another device wins, even if this page has already moved a little
       if(d.at&&d.atTime>l.t0){if(d.at!=l.at)page.resume(d.at)}else if(l.at>1&&l.at!=d.at)moved(l.at,l.t);
       const n=want.get();if(n){if(!saved.has(n))await save(n);want.clear();$('acc').close();page.back(n)}
-      else if(started)$('acc').close(); // just signed in: back to reading
+      else if(deleting)next='del';
+      else if(started&&!stay)$('acc').close(); // just signed in: back to reading
     }catch(e){note='Couldn’t load your saved lines.'}
-    view='me';
+    view=next;
   }else view=u?'verify':'in';
   draw();page.changed();
 }
@@ -57,9 +58,12 @@ export function moved(at,t){place={at,atTime:t};timer||=setTimeout(send,20000)}
 async function send(){clearTimeout(timer);timer=0;const p=place;place=null;if(p&&ready())try{await setDoc(mine(),p,{merge:true})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')send()});
 
-export function open(n){n?want.set(n):want.clear();note='';const u=auth.currentUser;view=!u?'in':u.emailVerified?'me':'verify';draw();if(!$('acc').open)$('acc').showModal()}
+export function open(n){
+  n?want.set(n):want.clear();note='';const u=auth.currentUser,retry=u?.emailVerified&&!signed; // retry: signed in, but the saved lines didn't load
+  view=!u?'in':retry?'wait':u.emailVerified?'me':'verify';draw();if(!$('acc').open)$('acc').showModal();if(retry)arrive(u,!n);
+}
 // closing the dialog drops the wish to save, unless an email is waiting to be confirmed
-$('acc').addEventListener('close',()=>{if(!busy&&view!='verify')want.clear()});
+$('acc').addEventListener('close',()=>{deleting=false;if(!busy&&view!='verify')want.clear()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&view=='verify'&&auth.currentUser&&!busy)act(confirmed)});
 
 function draw(){
@@ -71,18 +75,21 @@ function draw(){
   const V={
     in:['Sign in',()=>`${form('in','Sign in')}<p class="links">${b('up','Create account')}${b('reset','Forgot password')}</p>`],
     up:['Create account',()=>`${form('up','Create account',1)}<p class="links">${b('in','I have an account')}</p>`],
-    verify:['Confirm your email',()=>`<p>Open the link we sent to <b>${esc(u?.email)}</b>.</p><p class="small">Check spam too.</p>${say}${b('check','I’ve confirmed','main')}<p class="links">${b('again','Send again')}${b('out','Sign out')}</p>`],
+    verify:['Confirm your email',()=>`<p>Open the link we sent to <b>${esc(u?.email)}</b>.</p><p class="small">Check spam too.</p>${say}${b('check','I’ve confirmed','main')}<p class="links">${b('again','Send again')}${b('out','Use another email')}</p>`],
     wait:['',()=>SPIN],
     me:[esc(u?.displayName||u?.email),()=>`${u.displayName?`<p class="small mail">${esc(u.email)}</p>`:''}${say}${b('out','Sign out','soft')}<p class="links">${b('del','Delete account','small')}</p>`],
-    del:['Delete account?',()=>`<p>This can’t be undone.</p>${say}${b('delyes','Delete','main')}<p class="links">${b('me','Keep it')}</p>`]};
-  const email=$('accIn').querySelector('[name=email]')?.value||'';
+    del:['Delete account?',()=>`<p><b>${esc(u?.email)}</b></p><p>This can’t be undone.</p>${say}${b('delyes','Delete','main')}<p class="links">${b('me','Keep it')}</p>`],
+    gone:['Account deleted',()=>'']};
+  const typed=['email','pass'].map(n=>[n,$('accIn').querySelector(`[name=${n}]`)?.value||'']);
   $('accIn').innerHTML=(V[view][0]&&`<h2 id="accT" class="v-${view}">${V[view][0]}</h2>`)+V[view][1]();
-  const e=$('accIn').querySelector('[name=email]');if(e)e.value=email;
+  for(const [n,v] of typed){const e=$('accIn').querySelector(`[name=${n}]`);if(e)e.value=v}
 }
 const go=(v,n='')=>{view=v;note=n;draw()};
-async function act(f){
-  if(busy)return;busy=true;note='';$('accIn').querySelector('.note').innerHTML=SPIN;
+// While Google's window is open the buttons keep working: Firebase takes seconds to notice that it was closed.
+async function act(f,how='on'){
+  if(busy&&busy!='google')return;busy=how;const id=++run;note='';$('accIn').querySelector('.note').innerHTML=SPIN;
   try{await f()}catch(e){note=ERR[e.code]??'Something went wrong.'}
+  if(id!=run)return;
   busy=false;if($('acc').open)draw();
 }
 const entered=()=>{if(view=='in'||view=='up')view='wait'};
@@ -91,18 +98,18 @@ const verifyMail=u=>sendEmailVerification(u,{url:location.origin+location.pathna
 const DO={
   eye:()=>{const e=$('accIn').querySelector('[data-a=eye]'),i=$('accIn').querySelector('[name=pass]'),on=i.type=='password';i.type=on?'text':'password';e.setAttribute('aria-pressed',on)},
   in:()=>go('in'),up:()=>go('up'),me:()=>go('me'),del:()=>go('del'),
-  google:()=>act(async()=>{await signInWithPopup(auth,new GoogleAuthProvider());entered()}),
+  google:()=>act(async()=>{await signInWithPopup(auth,new GoogleAuthProvider());entered()},'google'),
   reset:()=>{const e=$('accIn').querySelector('[name=email]').value.trim();if(!e){$('accIn').querySelector('.note').textContent='Enter your email first.';return}
     act(async()=>{await sendPasswordResetEmail(auth,e);note='If the account exists, a reset link was sent.'})},
   again:()=>act(async()=>{await verifyMail(auth.currentUser);note='Sent.'}),
   check:()=>act(async()=>{if(!await confirmed())note='Not confirmed yet.'}),
-  out:()=>act(async()=>{await send();await signOut(auth)}),
+  out:()=>act(async()=>{const back=view=='me';await send();await signOut(auth);if(back)$('acc').close()}),
   delyes:()=>act(async()=>{
     // Firebase only deletes accounts that signed in recently, so check before removing any data.
-    const u=auth.currentUser;if(Date.now()-Date.parse(u.metadata.lastSignInTime)>240000){await signOut(auth);note='Sign in again to delete.';return}
-    clearTimeout(timer);timer=0;place=null;await deleteDoc(mine());await deleteUser(u);note='Account deleted.'})
+    const u=auth.currentUser;if(Date.now()-Date.parse(u.metadata.lastSignInTime)>240000){await signOut(auth);deleting=true;note='Sign in again to delete.';return}
+    clearTimeout(timer);timer=0;place=null;await deleteDoc(mine());await deleteUser(u);view='gone'})
 };
-$('accIn').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a&&!busy)DO[a]()});
+$('accIn').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a&&(!busy||busy=='google'))DO[a]()});
 $('accIn').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,m=f.email.value.trim(),p=f.pass.value;
   act(async()=>{if(f.dataset.f=='in'){await signInWithEmailAndPassword(auth,m,p);entered()}else{const r=await createUserWithEmailAndPassword(auth,m,p);await verifyMail(r.user)}});
