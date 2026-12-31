@@ -1,4 +1,4 @@
-// The search box must fit the space above a phone keyboard, simulated with a fake visualViewport.
+// Search and contents must fit the space above a phone keyboard, simulated with a fake visualViewport.
 const {chromium}=require('playwright'),fs=require('fs'),D=require('path').join(__dirname,'..');
 (async()=>{const b=await chromium.launch();await Promise.all([[402,680,330,0],[402,680,330,120],[360,560,250,60],[1200,800,800,0]].map(async([w,h,vh,vt])=>{const p=await b.newPage({viewport:{width:w,height:h}});
 const ok=(n,v)=>{console.log(w,vt,v?'ok  ':'FAIL',n);if(!v)process.exitCode=1};p.on('pageerror',e=>ok('error '+e.message,0));
@@ -10,4 +10,8 @@ const m=()=>p.evaluate(()=>{const q=document.querySelector('#q').getBoundingClie
 for(const q of ['','xap xi','cập','a']){await p.fill('#q',q);await p.waitForTimeout(60);const a=await m();ok(`"${q}": field visible`,a.field);if(w<=700)ok(`"${q}": fills the space`,a.fill)}
 if(w<=700){await p.evaluate(()=>document.querySelector('#res').scrollTop=400);const a=await m();ok('results scroll, field stays',a.scrolls&&a.field&&await p.evaluate(()=>document.querySelector('#res').scrollTop)==400);await p.fill('#q','cập');await p.waitForTimeout(60);ok('new search starts at the top',await p.evaluate(()=>document.querySelector('#res').scrollTop)==0)}
 if(process.argv[2]){await p.evaluate(()=>document.querySelector('#look').click());await p.screenshot({path:`${process.argv[2]}/s${w}_${vt}.png`})}
-await p.click('#find [data-x]');await p.waitForTimeout(200);ok('closing keeps the page where it was',await p.evaluate(()=>scrollY)==y);await p.close()}));await b.close()})()
+await p.click('#find [data-x]');await p.waitForTimeout(200);ok('closing keeps the page where it was',await p.evaluate(()=>scrollY)==y);
+await p.evaluate(()=>document.querySelector('#bToc').click());await p.waitForTimeout(200);const c=await p.evaluate(()=>{const f=document.querySelector('#toc').getBoundingClientRect(),t=document.querySelector('#toc .top').getBoundingClientRect(),v=visualViewport,l=document.querySelector('#tocIn');l.scrollTop=300;const u=document.querySelector('#toc .top').getBoundingClientRect();return{top:t.top>=v.offsetTop&&u.top==t.top,fill:Math.abs(f.top-v.offsetTop)<1&&Math.abs(f.height-v.height)<1,ring:getComputedStyle(document.activeElement).outlineStyle}});
+ok('contents: title and close button visible',c.top);if(w<=700)ok('contents fill the space',c.fill);ok('no ring without a keyboard',c.ring=='none');
+await p.keyboard.press('Tab');ok('ring for keyboard users',await p.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle)=='solid');
+if(process.argv[2])await p.screenshot({path:`${process.argv[2]}/c${w}_${vt}.png`});await p.close()}));await b.close()})()
