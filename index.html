@@ -77,8 +77,14 @@ dialog::backdrop{background:#1a1a1699}
 textarea{flex:1;width:100%;min-height:150px;resize:none;font:16px/1.6 var(--sans);color:inherit;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:var(--bg)}textarea:focus-visible{outline:none;border-color:var(--red)}
 /* the page of saved couplets, ?da-luu */
 .saved header{padding:18px 16px}.saved header svg,.saved header .title p,.saved nav button:not(#bSet,#look),.saved #bSet::before{display:none}.saved h1{font-size:36px}.saved h1 a{color:inherit;text-decoration:none}
-.saved h2{font:600 calc(var(--fs)*1.15)/1.4 var(--serif);text-align:center;margin:0 0 20px}.saved .item{padding:26px 0;border-top:1px solid var(--line);text-align:center}.item .v{display:block;color:inherit;text-decoration:none;font-size:var(--fs);line-height:1.8;text-wrap:balance}.item small,.item .links{font:14px var(--sans);color:var(--soft)}.item .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin-top:6px}.item .links>*{margin:0;font-size:14px}.item .memo{margin:12px auto 0;max-width:34em;padding:10px 14px;background:var(--tint);border-radius:4px;text-align:left;font:15px/1.6 var(--sans)}.saved .empty{text-align:center;font:15px/1.7 var(--sans);color:var(--soft)}.saved .empty button{color:var(--red)}
-#accIn{font:15px/1.6 var(--sans)}#accIn p{margin:12px 0}#accIn label{display:block;margin:0 0 12px;color:var(--soft)}#accIn input{display:block;color:var(--ink);margin-top:4px}#accIn .main{width:100%;border:1px solid var(--red);color:var(--red);font-weight:500}#accIn .or{text-align:center;color:var(--soft)}#accIn .links{display:flex;gap:18px;flex-wrap:wrap}#accIn .note:empty{display:none}#accIn .note{color:var(--red)}
+.saved #poem h2{font:600 calc(var(--fs)*1.15)/1.4 var(--serif);text-align:center;margin:0 0 20px}.saved .item{padding:26px 0;border-top:1px solid var(--line);text-align:center}.item .v{display:block;color:inherit;text-decoration:none;font-size:var(--fs);line-height:1.8;text-wrap:balance}.item small,.item .links{font:14px var(--sans);color:var(--soft)}.item .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin-top:6px}.item .links>*{margin:0;font-size:14px}.item .memo{margin:12px auto 0;max-width:34em;padding:10px 14px;background:var(--tint);border-radius:4px;text-align:left;font:15px/1.6 var(--sans)}.saved .empty{text-align:center;font:15px/1.7 var(--sans);color:var(--soft)}.saved .empty button{color:var(--red)}
+#acc{width:min(440px,calc(100vw - 24px));border-radius:14px}#acc .top{border:0;justify-content:flex-end;padding-bottom:0}
+#accIn{font:15px/1.6 var(--sans);padding:0 32px 32px}#accIn h2{font:600 24px/1.3 var(--sans);margin:0 0 20px}#accIn p{margin:12px 0}
+#accIn label{display:block;margin:0 0 16px;font-weight:600}#accIn input{display:block;margin-top:4px;min-height:48px;border-color:var(--line);border-radius:8px;font-weight:400}#accIn input:focus-visible{outline:none;border-color:var(--red)}
+#accIn .soft,#accIn .main{width:100%;min-height:48px;border-radius:8px;font-weight:600}#accIn .soft{background:var(--panel);display:flex;align-items:center;justify-content:center;gap:10px}#accIn .soft svg{width:19px}#accIn .main{background:var(--ink);color:var(--bg);margin-top:4px}
+#accIn .or{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:13px;margin:18px 0}#accIn .or::before,#accIn .or::after{content:"";flex:1;height:1px;background:var(--line)}
+#accIn .pass{position:relative;display:block}#accIn .pass input{padding-right:52px}#accIn .pass button{position:absolute;right:2px;top:2px;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}#accIn .pass svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#accIn .pass [aria-pressed=false] .slash{display:none}
+#accIn .small{font-size:13px;color:var(--soft)}#accIn .links{display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin:10px 0 0}#accIn .links>*{margin:0}#accIn .links .small{color:var(--soft)}#accIn .note:empty{display:none}#accIn .note{color:var(--red);text-align:center}
 #q{appearance:none;-webkit-appearance:none}#q:focus-visible{outline:none;border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 #res>p{margin:14px 0 4px}
 /* phones: search and contents fill the visible area (above the keyboard, between browser bars); only the list scrolls */
@@ -117,7 +123,7 @@ const s=document.createElement('script');s.async=true;s.src='https://www.googlet
 <dialog id="find" aria-label="Tìm"><div class="top"><div class="field"><input id="q" type="search" placeholder="Một từ, hoặc số câu" aria-label="Tìm trong truyện"><button id="clear" type="button" aria-label="Xóa chữ đã gõ" hidden>×</button></div><button data-x>Đóng</button></div><div class="in" id="res"></div></dialog>
 <dialog id="set" aria-label="Cỡ chữ"><div class="top"><strong>Cỡ chữ</strong><button data-x>Đóng</button></div><div class="in"><div class="set" id="sSize"></div></div></dialog>
 <dialog id="memo" aria-label="Ghi chú"><div class="top"><strong>Ghi chú</strong><button data-x>Xong</button></div><div class="in" id="memoIn"><p id="memoV" lang="vi"></p><p class="note" role="status"></p><textarea id="memoT" maxlength="2000" aria-label="Ghi chú" placeholder="Viết điều bạn muốn nhớ về câu này"></textarea></div></dialog>
-<dialog id="acc" aria-label="Tài khoản"><div class="top"><strong id="accT">Tài khoản</strong><button data-x>Đóng</button></div><div class="in" id="accIn"><p>Đang tải…</p></div></dialog>
+<dialog id="acc" aria-labelledby="accT"><div class="top"><button data-x>Đóng</button></div><div class="in" id="accIn"><p>Đang tải…</p></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -176,7 +182,7 @@ function kept(){
   const b=document.querySelector('[data-keep]');if(b){const n=+b.dataset.keep;b.outerHTML=keepButton(n);$('memoRow').innerHTML=memoRow(n);more()}
   $('mine').innerHTML=mine();
 }
-function loadCloud(){return loading||=import('./cloud.js').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(byLine[n]&&!savedPage)hold(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
+function loadCloud(){return loading||=import('./cloud.js').then(async m=>{cloud=m;await m.start({changed:kept,resume(n){if(!byLine[n]||savedPage)return;setAt(n);if(touched||location.hash)hold(n);else openAt(n)},back(n){if(savedPage)return;if(sel!='c'+n){jump('c'+n);show('c'+n)}},local:()=>({at:store('at')||0,t:store('t')||0,t0:openedAt})});kept();return m}).catch(e=>{loading=null;cloud=null;throw e})}
 async function account(n){
   const waiting=!cloud?.ready();
   if(waiting){$('accIn').innerHTML='<p>Đang tải…</p>';$('acc').showModal()}
@@ -208,7 +214,7 @@ function setAt(n){const t=Date.now();if(store('at')!=n){store('at',n);store('t',
 function clear(){document.querySelectorAll('#poem .on').forEach(e=>e.classList.remove('on'))}
 // closing keeps the couplet highlighted, so the reader can see where they were
 function shut(){$('panel').hidden=true;document.querySelector('#poem .on')?.focus({preventScroll:true});sel=null}
-function jump(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(sel)shut();track();if(cur>1&&!held)hold(cur);$(id)?.scrollIntoView({block:'start'})}
+function jump(id){settling=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(sel)shut();track();if(cur>1&&!held)hold(cur);$(id)?.scrollIntoView({block:'start'})}
 function coupletOf(n){n=Math.max(1,Math.min(3254,n));return 'c'+(n%2?n:n-1)}
 
 function more(){const p=$('panel');p.classList.toggle('more',p.scrollHeight-p.scrollTop-p.clientHeight>28)}
@@ -239,6 +245,13 @@ function search(){
 // so opening the page or looking something up never loses it.
 function hold(n){back=n;held=true;away=0;$('back').textContent=`Đọc tiếp câu ${n}`;$('back').hidden=false}
 function release(){held=false;$('back').hidden=true}
+// Open at the last couplet read. Until the reader touches the page, keep it in place while fonts load.
+let touched=false,settling=false;const openedAt=store('t')||0;
+for(const e of ['pointerdown','touchstart','wheel','keydown'])addEventListener(e,()=>{touched=true;settling=false},{capture:true,passive:true});
+function openAt(n){
+  release();settling=true;const go=()=>{if(settling)$('c'+n).scrollIntoView({block:'start'})};go();cur=n;
+  document.fonts.ready.then(()=>{go();setTimeout(()=>{go();settling=false},400)});
+}
 function goBack(){const n=back;release();if(sel)shut();$('c'+n)?.scrollIntoView();setAt(n)}
 let cur=1;const current=()=>cur;
 function track(){
@@ -247,7 +260,7 @@ function track(){
   cur=n;$('where').textContent=scrollY>300?`${n} / 3254`:'';if(scrollY<=300)return;
   if(!$('back').hidden&&Math.abs(n-back)<=20)release();
   if(held){away=away||Date.now();if(Date.now()-away>30000)held=false}
-  if(!held)setAt(n);
+  if(!held&&!settling)setAt(n);
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-c],[data-go],[data-shut],[data-j],[data-x],[data-keep],[data-memo],[data-acc]');if(!t)return;const d=t.dataset;
@@ -275,7 +288,7 @@ $('bSet').onclick=()=>{settings();$('set').showModal()};
 addEventListener('keydown',e=>{if(e.key=='Tab'||e.key.startsWith('Arrow'))root.dataset.keys=''},true);addEventListener('pointerdown',()=>delete root.dataset.keys,true);
 setLook(look);$('look').onclick=()=>setLook(look=='dark'?'light':'dark');applySize();settings();
 
-function fromHash(){const m=/^#cau-(\d+)$/.exec(location.hash);if(m)jump(coupletOf(+m[1]));return !!m}
+function fromHash(){const m=/^#cau-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
 async function start(state){
   try{
     const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();
@@ -286,7 +299,7 @@ async function start(state){
     if(store('user'))loadCloud().then(()=>{settled=true;kept()},()=>renderSaved(true));return;
   }
   render();
-  const at=store('at');if(at>1&&byLine[at])hold(at);
+  history.scrollRestoration='manual';const at=store('at');if(at>1&&byLine[at])(location.hash||state?.at)?hold(at):openAt(at);
   $('back').onclick=goBack;
   if(store('user'))setTimeout(()=>loadCloud().catch(()=>{}));
   if(state?.at){$('c'+state.at)?.scrollIntoView();if(state.sel&&$(state.sel))show(state.sel,true)}

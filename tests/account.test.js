@@ -43,7 +43,7 @@ async function email(b){
   ok('no Firebase before it is needed',await p.evaluate(()=>!performance.getEntriesByType('resource').some(r=>/firebase|cloud\.js/.test(r.name))));
   await p.evaluate(()=>document.querySelector('#c1033').scrollIntoView());await p.waitForTimeout(300);await tap(p,'#c1035');await shot(p,'panel');
   await p.click('[data-keep]');await p.waitForSelector('#accIn form');await shot(p,'signin');
-  await p.click('[data-a=up]');await p.fill('[name=email]',e);await p.fill('[name=pass]',pass);await p.click('form .main');
+  await p.fill('[name=pass]','abc');await p.click('[data-a=eye]');ok('eye shows the password',await p.getAttribute('[name=pass]','type')=='text');await p.click('[data-a=up]');await shot(p,'signup');await p.fill('[name=email]',e);await p.fill('[name=pass]',pass);await p.click('form .main');
   await p.waitForSelector('[data-a=check]');await shot(p,'verify');ok('asks to confirm the email',(await p.textContent('#accIn')).includes(e));
   await p.click('[data-a=check]');await p.waitForFunction(()=>/chưa được xác nhận/.test(document.querySelector('.note[role=status]:not(:empty)')?.textContent));ok('waits until it is confirmed',true);
   const c=(await codes(e))[0];ok('the email leads back to the couplet',decodeURIComponent(c.oobLink).includes('#cau-1035'));await fetch(c.oobLink,{redirect:'manual'});
@@ -65,7 +65,10 @@ async function email(b){
   await p.evaluate(()=>document.querySelector('#c1501').scrollIntoView());await p.waitForTimeout(400);const at=await p.evaluate(()=>JSON.parse(localStorage['kieu.at']));await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(500);
   await q.click('.empty button');await q.waitForSelector('#accIn form');await q.fill('[name=email]',e);await q.fill('[name=pass]','sai-mat-khau');await q.click('form .main');await q.waitForFunction(()=>/chưa đúng/.test(document.querySelector('#accIn .note').textContent));ok('wrong password explained',true);
   await q.fill('[name=pass]',pass);await q.click('form .main');await q.waitForSelector('.item');ok('saved items on another device',(await q.textContent('.item')).includes('không mất'));await q.waitForSelector('[data-a=out]');await shot(q,'account-wide');await q.click('#acc [data-x]');await shot(q,'saved-wide');
-  await q.goto(H);await q.waitForSelector('#c1035.kept');ok('reading place on another device',(await q.textContent('#back'))==`Đọc tiếp câu ${at}`);
+  await q.goto(H);await q.waitForSelector('#c1035.kept');await q.waitForTimeout(1200);const near=n=>q.evaluate(n=>{const t=document.querySelector('#c'+n).getBoundingClientRect().top;return t>40&&t<200},n);ok('another device opens at the reading place',await near(at)&&await q.isHidden('#back'));
+  // an older device: scrolling before the account has loaded must not lose the newer place
+  await q.evaluate(()=>{localStorage['kieu.at']='101';localStorage['kieu.t']='5'});let go;const gate=new Promise(r=>go=r);await x2.route('**/*:batchGet*',async r=>{await gate;r.continue()});
+  await q.goto('about:blank');await q.goto(H);await q.waitForSelector('#c1');await q.mouse.move(500,400);await q.mouse.wheel(0,500);await q.waitForTimeout(500);const moved=await q.evaluate(()=>+localStorage['kieu.at']);go();await q.waitForSelector('#back:not([hidden])');ok('newer place offered, not overwritten',moved>101&&(await q.textContent('#back'))==`Đọc tiếp câu ${at}`&&await q.evaluate(()=>+localStorage['kieu.at'])==at);
   await tap(q,'#bToc');await q.click('[data-acc]');await q.click('[data-a=del]');await q.click('[data-a=delyes]');await q.waitForFunction(()=>/Đã xóa/.test(document.querySelector('#accIn .note').textContent));
   ok('account deleted, marks gone',await q.locator('.kept').count()==0&&!!(await signIn(e)).error);
 }

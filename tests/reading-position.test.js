@@ -13,13 +13,14 @@ await load();ok('light on a dark device',await light());
 ok('moon icon shown',await p.isVisible('.moon')&&await p.isHidden('.sun'));
 ok('first visit: nothing to resume',await p.isHidden('#back'));ok('switch sits at the right end',await p.evaluate(()=>{const n=document.querySelector('nav div').getBoundingClientRect(),l=document.querySelector('#look').getBoundingClientRect();return n.right-l.right<8}));
 await to(1033);ok('saved',await at()==1033);
-await load();ok('resume offered',(await p.textContent('#back')).includes('Đọc tiếp câu 1033'));ok('menu fits on one line',await p.evaluate(()=>document.querySelector('nav').offsetHeight<56&&document.documentElement.scrollWidth<=innerWidth));await to(15);ok('small scroll keeps place',await at()==1033);
-await load();await p.click('#back');await p.waitForTimeout(300);ok('resume returns',await shown(1033)&&await p.isHidden('#back'));
+await load();ok('opens at the last place, no button',await shown(1033)&&await p.isHidden('#back'));for(let i=0;i<3;i++){await load();await p.waitForTimeout(500)}ok('place does not drift when reopened',await at()==1033&&await shown(1033));
+await p.goto('about:blank');await p.goto('http://k/#cau-15');await p.waitForSelector('#c1');await p.waitForTimeout(300);ok('link to a couplet: resume offered',await shown(15)&&(await p.textContent('#back')).includes('Đọc tiếp câu 1033'));ok('menu fits on one line',await p.evaluate(()=>document.querySelector('nav').offsetHeight<56&&document.documentElement.scrollWidth<=innerWidth));await to(15);ok('small scroll keeps place',await at()==1033);
+await p.click('#back');await p.waitForTimeout(300);ok('resume returns',await shown(1033)&&await p.isHidden('#back'));
 await tap('#bFind');await p.fill('#q','3241');await p.click('#res [data-j]');await p.waitForTimeout(300);ok('lookup offers way back',await p.isVisible('#back')&&await at()==1033);
 await p.click('#back');await p.waitForTimeout(300);ok('back returns',await shown(1033)&&await at()==1033);
 await to(1101);ok('reading on moves the place',await at()==1101);
 await p.click('#look');ok('switch to dark, sun shown',!(await light())&&await p.isVisible('.sun')&&await p.isHidden('.moon'));await load();ok('dark remembered',!(await light()));await p.click('#look');ok('back to light',await light());
 await p.evaluate(()=>{const o=Date.now;Date.now=()=>o()+(window.J||0)});await to(2001);await p.evaluate(()=>window.J=31000);await to(2003);ok('settling elsewhere becomes the place',await at()==2003);
 await to(1033);await p.evaluate(()=>{localStorage.setItem('kieu.at','1033')});await load();
-await p.evaluate(()=>{document.querySelector('#back').click();document.querySelector('#bFind').click();const q=document.querySelector('#q');q.value='3241';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#res [data-j]').click()});await p.waitForTimeout(300);ok('quick lookup keeps the place',await p.isVisible('#back')&&await at()==1033);
+await p.evaluate(()=>{document.querySelector('#bFind').click();const q=document.querySelector('#q');q.value='3241';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#res [data-j]').click()});await p.waitForTimeout(300);ok('quick lookup keeps the place',await p.isVisible('#back')&&await at()==1033);
 ok('no side scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}));await b.close()})()
