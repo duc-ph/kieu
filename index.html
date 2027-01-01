@@ -334,7 +334,10 @@ setLook(look);$('look').onclick=()=>setLook(LOOKS[look][3]?store('day')||'light'
 function fromHash(){const m=/^#(?:line|cau)-(\d+)$/.exec(location.hash);if(m){jump(coupletOf(+m[1]));history.replaceState(null,'',location.pathname+location.search)}return !!m}
 async function start(state){
   try{
-    const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();
+    // Fonts come in several files, and each one that arrives after the poem is drawn lays out all 3,254 lines again.
+    // So have them ready first, but never wait long. The sample has letters from every file.
+    const fonts=Promise.all(['400 19px Literata','400 13px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'aăđơưạếộ 1'))).catch(()=>{}),late=new Promise(f=>setTimeout(f,1500));
+    const r=await fetch('kieu.json');if(!r.ok)throw 0;secs=await r.json();await Promise.race([fonts,late]);
   }catch{$('load').innerHTML='<p>Couldn’t load the poem.</p><button>Try again</button>';$('load').querySelector('button').onclick=()=>location.reload();return}
   for(const s of secs){for(const c of s.c){c.sec=s;c.t=fold(c.a+' '+c.b);c.vt=fold(c.v);byLine[c.n]=c;order.push('c'+c.n)}}
   if(savedPage){
